@@ -1,28 +1,35 @@
 {
-  "latest": "2.17.0",
-  "released": "2026-11-30",
+  "latest": "2.17.1",
+  "released": "2026-12-01",
   "download_url": "https://homearvin.github.io/QUICK.CHECK/#buy",
   "changes": [
-    "College scorebook: paste a class list and review each name, or add students one at a time.",
-    "Organize quiz and exam scores by your own grading periods, or use one score list. Open a numbered quiz slot to create its test and download scores to Excel.",
+    "A class of more than 63 learners: the print screen now tells you before you print. A sheet carries the learner's number in a row of small squares, and those hold up to 63, so a learner numbered past that gets their name printed but not their number — QuickCheck then asks you whose that paper is, exactly as it does for a blank sheet. It now says which learners those are, with their names, instead of leaving you to find out while you check the papers. Their answers are read as well as everybody else's.",
+    "On the phone, QuickCheck now aims for you. Press Take a paper and its own camera opens: the sheet's four black corner squares light up as it catches them, and it takes the photo by itself the moment the whole sheet is in view and the picture is sharp. Slide the next paper under the phone and it takes that one too — there is nothing to tap.",
+    "While you hold the phone it tells you what to do in a few words: move the phone back a little, hold it still, or more light on the paper. It will not take a photo it would only ask you to take again, because it is checking each picture with the same eyes that read the paper afterwards.",
+    "Every paper still gets its green or red word straight away, and the papers that need you are opened afterwards from the list, as before. Nothing is saved without you.",
+    "Your phone asks once to let QuickCheck use the camera. If you say no, or the camera cannot be used, papers are taken with your phone's camera app exactly as before — and Settings → Camera switches back at any time.",
     "Delete a class. Open the class and press Delete class, beside Edit and Excel — it is also at the bottom of its Edit page. Before this there was no way to remove a class you no longer need.",
     "QuickCheck tells you what goes before it goes: a class list only, or a class record with every score in it. Papers you have already checked keep their scores either way.",
     "Your own Excel class record is no longer erased. Deleting a connected DepEd record puts the file in your Recycle Bin, so you can put it back. If the file is open in Excel, QuickCheck keeps it and says so.",
     "Long test names now fit on the answer sheet. Before, a name of about 45 letters or more ran into the black corner squares and QuickCheck could not read the papers. Now a long name gets a little smaller, then goes onto two lines. Print your sheets again if a long name stopped them from being read.",
     "Activate with a license code: paste the code you received, like QC-7KMP-2XRT-9HWA-4NBE, on the Activate screen and press Activate. Dashes and spaces don't matter. It works on the laptop and the phone, and the same code covers your one laptop and one phone.",
     "Key files (.qckey) still work, under \"I have a key file\" on the same screen.",
-    "A Bible verse to encourage you, morning and afternoon, on Home and along the bottom of every page (Settings → A verse for you: twice a day, once a day or off).",
-    "Go Pro: a new Choose your plan page with the same plans as the website.",
-    "A new look, the same on the laptop and the phone: Home, Tests, Check, Results and Settings in the same places, in new emerald colours on a white background, with larger words and numbers.",
-    "On the laptop: a slim bar of icons on the left. Click it and it opens with every name. Each page sits in the middle of the screen with room on both sides, and keys 1 to 5 still open the five places."
+    "A Bible verse to encourage you, morning and afternoon, on Home and along the bottom of every page (Settings → A verse for you: twice a day, once a day or off)."
   ],
   "packages": {
     "pro": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.17.0/QuickCheckPro-2.17.0-portable.zip",
-      "sha256": "8f991c0f4846f5c9662446fe5de251efdbba69de66a38256e2685fb36325f537",
-      "signature": "degTpBTYwfr83OdbH/SsNXI6B5FLUTIEC6VDYCXdltqGMmKXxiNV7sMZgqFfKIExv9B7msj3uGqmuP85pbL9Cw==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.17.1/QuickCheckPro-2.17.1-portable.zip",
+      "sha256": "d56ee8ff80b6c3368f759e32f214658afe8fdc6a89121ac1c1499221f296c9c6",
+      "signature": "DXRksT/gosu9eJbOgZV9CHlY8ecH1UPWVYQ5lJzndFlrioYAuu0Qdm6cTRV2HcOPwmP0DcqPrdsE7WFjNS65BA==",
       "exe": "QuickCheckPro.exe",
-      "size": 96630544
+      "size": 95554096
+    },
+    "basic": {
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.17.1/QuickCheck-2.17.1-portable.zip",
+      "sha256": "6f9cd3cfe02156605a4f4847e62ebd3b4bd48d93e97e86186a66879085971e48",
+      "signature": "KukjMawldCUyPBhL7iYABjH5srUi/yFc70CoAiYSSF2m0cO+KDassDdh8RTwHmi3POrX5uYJGoUAUFaUbspvAw==",
+      "exe": "QuickCheck.exe",
+      "size": 95547310
     }
   }
 }

@@ -25,11 +25,11 @@
       "size": 95554096
     },
     "basic": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.17.1/QuickCheck-2.17.1-portable.zip",
-      "sha256": "6f9cd3cfe02156605a4f4847e62ebd3b4bd48d93e97e86186a66879085971e48",
-      "signature": "KukjMawldCUyPBhL7iYABjH5srUi/yFc70CoAiYSSF2m0cO+KDassDdh8RTwHmi3POrX5uYJGoUAUFaUbspvAw==",
-      "exe": "QuickCheck.exe",
-      "size": 95547310
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.17.1/QuickCheckPro-2.17.1-portable.zip",
+      "sha256": "d56ee8ff80b6c3368f759e32f214658afe8fdc6a89121ac1c1499221f296c9c6",
+      "signature": "4dVj2c5xaEoGqrexNljRslJ77xICu/MfMmefzLZzvc9rWTEnUNQgh7SeZCYqDY7Z4jsw/1DfmwAAkF+OUpjzAQ==",
+      "exe": "QuickCheckPro.exe",
+      "size": 95554096
     }
   }
 }

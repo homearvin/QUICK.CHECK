@@ -61,6 +61,16 @@
   <symbol id="ui-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="ui-q" viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.3"/></symbol>
   <symbol id="ui-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+
+  
+  <symbol id="ui-subj-math" viewBox="0 0 24 24"><path d="M4 12h16"/><circle cx="12" cy="6.4" r="1.3"/><circle cx="12" cy="17.6" r="1.3"/></symbol>
+  <symbol id="ui-subj-science" viewBox="0 0 24 24"><path d="M9.5 3v6.3L4.8 17.9A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.1L14.5 9.3V3"/><path d="M8 3h8M7.4 15h9.2"/></symbol>
+  <symbol id="ui-subj-english" viewBox="0 0 24 24"><path d="M12 6.6C10.4 4.9 7.9 4.1 4.5 4.3v13.2c3.4-.2 5.9.6 7.5 2.3"/><path d="M12 6.6c1.6-1.7 4.1-2.5 7.5-2.3v13.2c-3.4-.2-5.9.6-7.5 2.3"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="ui-subj-filipino" viewBox="0 0 24 24"><path d="M21 14.5a2 2 0 0 1-2 2H8l-5 4.5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="ui-subj-ap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></symbol>
+  <symbol id="ui-subj-values" viewBox="0 0 24 24"><path d="M12 20.4 4.7 13.1a4.8 4.8 0 0 1 6.7-6.9l.6.6.6-.6a4.8 4.8 0 0 1 6.7 6.9z"/></symbol>
+  <symbol id="ui-subj-tle" viewBox="0 0 24 24"><path d="M17.4 3.2a4.7 4.7 0 0 0-6 6l-7.1 7.1a2.2 2.2 0 1 0 3.1 3.1l7.1-7.1a4.7 4.7 0 0 0 6-6l-2.9 2.9-2.4-.7-.7-2.4z"/></symbol>
+  <symbol id="ui-subj-mapeh" viewBox="0 0 24 24"><path d="M9.3 17.6V5.6l10.4-2v10"/><circle cx="6.7" cy="17.6" r="2.6"/><circle cx="17.1" cy="15.6" r="2.6"/></symbol>
 </svg>
 
 
@@ -74,7 +84,7 @@
       <a href="tests_sample-science-quiz_scan.html" aria-current=step><span class="qc-steps-n">1</span>Get papers</a></li>
     
     <li class=" ">
-      <a href="tests_sample-science-quiz_glance_p95b24fbf7e6bf826.html" ><span class="qc-steps-n">2</span>Fix names &amp; answers</a></li>
+      <a href="tests_sample-science-quiz_glance_pf074a6b0f5c872c6.html" ><span class="qc-steps-n">2</span>Fix names &amp; answers</a></li>
     
     <li class=" ">
       <a href="tests_sample-science-quiz_done.html" ><span class="qc-steps-n">3</span>Save to class record</a></li>
@@ -82,7 +92,7 @@
   </ol>
 </nav>
 
-<form id="fxCsrf" hidden><input type="hidden" name="_csrf" value="bUtpPSVQCQXmA3oHQ9ChBTsUrGHb_1OJT2xpfydn41w"></form>
+<form id="fxCsrf" hidden><input type="hidden" name="_csrf" value="uk0O1fhQ3iOgeY5iC1sY_Z_8F_KsIlZ67IWIcJa8dMo"></form>
 
 
 <h1 class="ui-sr">Scan papers · Science 7 – Quarter 1 Quiz</h1>
@@ -109,6 +119,12 @@
 
     
     <div class="fx-phone-only">
+      
+      
+      <button type="button" class="fx-shoot is-guided" id="guidedBtn" hidden>
+        <span><span class="fx-lens"><i></i></span><b>Take a paper</b><small>QuickCheck aims, and shoots by itself</small></span>
+      </button>
+      
       <label class="fx-shoot" for="camIn" tabindex="0" role="button" id="shootBtn">
         <span><span class="fx-lens"><i></i></span><b>Take a paper</b><small>Your phone's camera opens</small></span>
       </label>
@@ -136,7 +152,7 @@
         
           <img src="#" data-demo-missing="/phone/qr0.png?to=sample-science-quiz" alt="QR code that opens this test's camera on your phone" width="148" height="148">
           <p>Point your phone's camera at this square. This test opens on the phone, ready to take photos, and each paper shows up here as it arrives.</p>
-          <small>Same Wi-Fi as this computer · PIN <b>972616</b> · or type <code>172.16.0.54:80</code></small>
+          <small>Same Wi-Fi as this computer · PIN <b>823010</b> · or type <code>172.16.0.201:80</code></small>
         
       </aside>
     </div>
@@ -172,6 +188,24 @@
     </div>
   </div>
 </div>
+
+
+
+<div class="fx-cam" id="cam" hidden>
+  <video class="fx-cam-view" id="camView" playsinline muted autoplay></video>
+  <canvas class="fx-cam-draw" id="camDraw" aria-hidden="true"></canvas>
+  
+  <div class="fx-cam-flash" id="camFlash" aria-hidden="true"></div>
+  <div class="fx-cam-top">
+    <button type="button" class="fx-cam-x" id="camClose" aria-label="Close the camera"><svg class="ui-i " aria-hidden="true"><use href="#ui-x"/></svg></button>
+    
+    <span class="fx-pill is-taken" id="camTaken" hidden></span>
+    <span class="fx-pill" id="camCount" hidden></span>
+  </div>
+  <p class="fx-cam-say" id="camSay" role="status" aria-live="polite"></p>
+  <button type="button" class="fx-cam-shoot" id="camShoot" aria-label="Take this photo now"><i></i></button>
+</div>
+
 
 <div class="fx-bottom fx-phone-only" id="bottom" >
   <div class="fx-bottom-in">
@@ -218,13 +252,16 @@
     photoUrl: "/tests/sample-science-quiz/scan/photo",
     stateUrl: "/tests/sample-science-quiz/scan/state",
     healthUrl: "/health",
-    rows: [{"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p99917ad406d39639", "id": "p99917ad406d39639", "learner": "S-1", "n": 1, "name": "AQUINO, Mark", "name_image": "/tests/sample-science-quiz/paper/p99917ad406d39639-name.png", "reason": "", "reason_code": "", "score": 18, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p8ce360dbabb098ce", "id": "p8ce360dbabb098ce", "learner": "S-2", "n": 2, "name": "BAUTISTA, Ana", "name_image": "/tests/sample-science-quiz/paper/p8ce360dbabb098ce-name.png", "reason": "", "reason_code": "", "score": 16, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p95b24fbf7e6bf826", "id": "p95b24fbf7e6bf826", "learner": "S-3", "n": 3, "name": "CRUZ, Paolo", "name_image": "/tests/sample-science-quiz/paper/p95b24fbf7e6bf826-name.png", "reason": "Item 6: nothing shaded.", "reason_code": "blank", "score": 18, "short": "nothing shaded", "status": "check", "suggested": false, "tag": "1 to check", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p37f25e1958e29bdb", "id": "p37f25e1958e29bdb", "learner": "S-4", "n": 4, "name": "DELA CRUZ, Juan", "name_image": "/tests/sample-science-quiz/paper/p37f25e1958e29bdb-name.png", "reason": "", "reason_code": "", "score": 15, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p65bf8688c837a6bc", "id": "p65bf8688c837a6bc", "learner": "S-6", "n": 6, "name": "MENDOZA, Carlo", "name_image": "/tests/sample-science-quiz/paper/p65bf8688c837a6bc-name.png", "reason": "", "reason_code": "", "score": 17, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/pd5aef5eb714773d9", "id": "pd5aef5eb714773d9", "learner": "S-7", "n": 7, "name": "RAMOS, Joy", "name_image": "/tests/sample-science-quiz/paper/pd5aef5eb714773d9-name.png", "reason": "", "reason_code": "", "score": 17, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/pbaecea5f49e9b880", "id": "pbaecea5f49e9b880", "learner": "S-8", "n": 8, "name": "REYES, Miguel", "name_image": "/tests/sample-science-quiz/paper/pbaecea5f49e9b880-name.png", "reason": "", "reason_code": "", "score": 20, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}],
+    rows: [{"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p1d4792cdb2debff7", "id": "p1d4792cdb2debff7", "learner": "S-1", "n": 1, "name": "AQUINO, Mark", "name_image": "/tests/sample-science-quiz/paper/p1d4792cdb2debff7-name.png", "reason": "", "reason_code": "", "score": 18, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p5cdea982b3c1ff4e", "id": "p5cdea982b3c1ff4e", "learner": "S-2", "n": 2, "name": "BAUTISTA, Ana", "name_image": "/tests/sample-science-quiz/paper/p5cdea982b3c1ff4e-name.png", "reason": "", "reason_code": "", "score": 16, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/pf074a6b0f5c872c6", "id": "pf074a6b0f5c872c6", "learner": "S-3", "n": 3, "name": "CRUZ, Paolo", "name_image": "/tests/sample-science-quiz/paper/pf074a6b0f5c872c6-name.png", "reason": "Item 6: nothing shaded.", "reason_code": "blank", "score": 18, "short": "nothing shaded", "status": "check", "suggested": false, "tag": "1 to check", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p16094320a5dcba8c", "id": "p16094320a5dcba8c", "learner": "S-4", "n": 4, "name": "DELA CRUZ, Juan", "name_image": "/tests/sample-science-quiz/paper/p16094320a5dcba8c-name.png", "reason": "", "reason_code": "", "score": 15, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p3488bf71e99b136c", "id": "p3488bf71e99b136c", "learner": "S-6", "n": 6, "name": "MENDOZA, Carlo", "name_image": "/tests/sample-science-quiz/paper/p3488bf71e99b136c-name.png", "reason": "", "reason_code": "", "score": 17, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/p9254c8736bf54d51", "id": "p9254c8736bf54d51", "learner": "S-7", "n": 7, "name": "RAMOS, Joy", "name_image": "/tests/sample-science-quiz/paper/p9254c8736bf54d51-name.png", "reason": "", "reason_code": "", "score": 17, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}, {"found": [0, 1, 2, 3], "from_sheet": true, "glance": "/tests/sample-science-quiz/glance/pf61a7507720b74e2", "id": "pf61a7507720b74e2", "learner": "S-8", "n": 8, "name": "REYES, Miguel", "name_image": "/tests/sample-science-quiz/paper/pf61a7507720b74e2-name.png", "reason": "", "reason_code": "", "score": 20, "short": "", "status": "ready", "suggested": false, "tag": "", "total": 20}],
     counts: {"check": 1, "ready": 6, "retake": 0},
     savedCount: 1,
-    classSize: 10
+    classSize: 10,
+    aimUrl: "/tests/sample-science-quiz/scan/aim",
+    aimFramePx: 1280        // aim.FRAME_LONG_SIDE: the size a frame is sent at
   };
 </script>
 <script src="../static/scan.js"></script>
+<script src="../static/aim.js"></script>
 
 </body>
 </html>

@@ -124,6 +124,32 @@ body { background: var(--ui-ground); color: var(--ui-ink); font-family: var(--ui
 .ui-terms a:hover { color: var(--ui-teal-deep); }
 .ui-terms a[aria-current=page] { background: var(--ui-teal-soft); color: var(--ui-teal-deep); }
 
+/* ---- Long names: ONE rule for every name in QuickCheck --------------------
+   A teacher's own name for a class or a test is as long as it needs to be
+   ("FIRST QUARTERLY EXAMINATION IN MATHEMATICS 10 - Patterns and Algebra").
+   Left alone it ran to seven or eight lines, and because the Tests and Classes
+   grids stretch every card to the tallest one, a single long name also blew up
+   the cards BESIDE it. So a name is given a set number of lines and then cut
+   with "..."; the whole name stays in the row's title= for a teacher who hovers.
+
+   Two lines, not one: long names often differ only at the END (FIRST TERM
+   EXAMINATION *MATHEMATICS* / *SCIENCE*), and one line would make two different
+   tests look identical. The grey line underneath gets one: it repeats the class
+   the teacher is usually already filtering by.
+
+   This is the same rule the printed answer sheet has always used (test_longtitle):
+   shrink, then two lines, then "...". Nothing below may re-wrap a name; a page
+   that needs a different count uses .ui-lines-1 / -2 / -3 rather than its own
+   overflow-wrap. A page HEADING is deliberately left out: it is the one place
+   the whole name should fight for room, and it distorts no grid. */
+.ui-lines, .ui-lines-1, .ui-lines-2, .ui-lines-3,
+.qc-row-t b, .qc-row-t small, .qc-tile b, .qc-tile small,
+.cl-title b, .il-name b, .il-name small, .ui-date {
+  display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
+  overflow-wrap: normal; word-break: normal; -webkit-line-clamp: 2; }
+.ui-lines-1, .qc-row-t small, .qc-tile small, .il-name small, .ui-date { -webkit-line-clamp: 1; }
+.ui-lines-3 { -webkit-line-clamp: 3; }
+
 /* ---- Grid + cards -------------------------------------------------------- */
 .ui-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--il-gap); }
 .ui-c3 { grid-column: span 3; } .ui-c4 { grid-column: span 4; } .ui-c5 { grid-column: span 5; }
@@ -330,6 +356,27 @@ a.ui-kpi:hover { border-color: var(--ui-teal-edge); }
 .ui-pop.is-left::before { left: auto; right: 14px; }
 .ui-pop.is-up::before { top: auto; bottom: -5px; }
 @media (max-width: 640px) { .ui-pop { max-width: min(280px, 72vw); } }
+
+/* section_head (_ui.html): icon + a few words + "?" — the heading says it, the tip explains it. */
+.ui-sh { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 17px; line-height: 1.3; }
+.ui-sh-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
+  background: var(--ui-teal-wash); color: var(--ui-teal-deep); }
+.ui-sh-ic .ui-i { width: 18px; height: 18px; }
+.ui-sh-n { min-width: 22px; padding: 1px 8px; border-radius: 999px; background: var(--ui-teal-wash); color: var(--ui-teal-deep);
+  font-size: 12px; font-weight: 600; text-align: center; }
+.ui-sh .ui-hint { margin-left: 0; }
+.ui-sh.is-danger .ui-sh-ic { background: #fdecea; color: #b42318; }
+/* A folded section's summary line using it keeps one row, in the heading's own colours
+   (phone.css greys every span inside a fold's summary) and shows › / ⌄ like before. */
+summary .ui-sh { display: inline-flex; font-size: 16px; }
+.qc-fold > summary .ui-sh span.ui-sh-t { font-size: 16px; font-weight: 700; color: var(--ui-ink); }
+.qc-fold > summary .ui-sh span.ui-sh-t::after { content: " ›"; color: var(--ui-muted); font-weight: 400; }
+.qc-fold[open] > summary .ui-sh span.ui-sh-t::after { content: " ⌄"; }
+.qc-fold > summary .ui-sh span.ui-sh-n { font-size: 12px; color: var(--ui-teal-deep); }
+.qc-fold > summary .ui-sh span.ui-sh-ic { color: var(--ui-teal-deep); }
+.qc-fold > summary .ui-sh.is-danger span.ui-sh-ic { color: #b42318; }
+.qc-fold > summary .ui-sh .ui-hintwrap, .qc-fold > summary .ui-sh .ui-pop { font-size: 13px; }
+.qc-fold > summary .ui-sh .ui-pop { color: #fff; }
 
 /* ---- Guided steps: one numbered card per thing to do ---------------------- */
 .ui-steps-list { display: grid; gap: 16px; min-width: 0; }

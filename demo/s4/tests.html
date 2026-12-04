@@ -80,6 +80,16 @@
   <symbol id="ui-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="ui-q" viewBox="0 0 24 24"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.3"/></symbol>
   <symbol id="ui-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+
+  
+  <symbol id="ui-subj-math" viewBox="0 0 24 24"><path d="M4 12h16"/><circle cx="12" cy="6.4" r="1.3"/><circle cx="12" cy="17.6" r="1.3"/></symbol>
+  <symbol id="ui-subj-science" viewBox="0 0 24 24"><path d="M9.5 3v6.3L4.8 17.9A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-3.1L14.5 9.3V3"/><path d="M8 3h8M7.4 15h9.2"/></symbol>
+  <symbol id="ui-subj-english" viewBox="0 0 24 24"><path d="M12 6.6C10.4 4.9 7.9 4.1 4.5 4.3v13.2c3.4-.2 5.9.6 7.5 2.3"/><path d="M12 6.6c1.6-1.7 4.1-2.5 7.5-2.3v13.2c-3.4-.2-5.9.6-7.5 2.3"/><path d="M12 6.6v13.2"/></symbol>
+  <symbol id="ui-subj-filipino" viewBox="0 0 24 24"><path d="M21 14.5a2 2 0 0 1-2 2H8l-5 4.5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="ui-subj-ap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z"/></symbol>
+  <symbol id="ui-subj-values" viewBox="0 0 24 24"><path d="M12 20.4 4.7 13.1a4.8 4.8 0 0 1 6.7-6.9l.6.6.6-.6a4.8 4.8 0 0 1 6.7 6.9z"/></symbol>
+  <symbol id="ui-subj-tle" viewBox="0 0 24 24"><path d="M17.4 3.2a4.7 4.7 0 0 0-6 6l-7.1 7.1a2.2 2.2 0 1 0 3.1 3.1l7.1-7.1a4.7 4.7 0 0 0 6-6l-2.9 2.9-2.4-.7-.7-2.4z"/></symbol>
+  <symbol id="ui-subj-mapeh" viewBox="0 0 24 24"><path d="M9.3 17.6V5.6l10.4-2v10"/><circle cx="6.7" cy="17.6" r="2.6"/><circle cx="17.1" cy="15.6" r="2.6"/></symbol>
 </svg>
 
 
@@ -89,7 +99,7 @@
 
 
 <header class="ui-top il-top">
-  <a class="ui-brand" href="index.html" title="QuickCheck Pro 2.16.1">
+  <a class="ui-brand" href="index.html" title="QuickCheck Pro 2.18.0">
     <span class="ui-mark"><svg class="ui-i " aria-hidden="true"><use href="#ui-check"/></svg></span>
     <span><b>QuickCheck</b></span>
   </a>
@@ -102,7 +112,7 @@
 
 
 <nav class="il-rail" id="ilRail" aria-label="Main navigation">
-  <a class="il-rail-logo" href="index.html" title="QuickCheck Pro 2.16.1">
+  <a class="il-rail-logo" href="index.html" title="QuickCheck Pro 2.18.0">
     <span class="il-rail-mark"><svg class="ui-i " aria-hidden="true"><use href="#ui-check"/></svg></span><span class="il-rail-brand">QuickCheck</span></a>
   <div class="il-rail-main">
     
@@ -142,7 +152,7 @@
   <span class="qc-demo-tag">Demo</span>
   <span class="qc-demo-note">Sample data only. Try anything: nothing you do is saved.</span>
   <form method="post" action="#" data-demo-action="/demo/end" data-confirm="End the demo? Everything you did here will be deleted, and you go back to the QuickCheck page." data-confirm-action="End demo">
-    <input type="hidden" name="_csrf" value="bUtpPSVQCQXmA3oHQ9ChBTsUrGHb_1OJT2xpfydn41w"><button class="btn il-mini qc-demo-end" type="submit"><svg class="ui-i " aria-hidden="true"><use href="#ui-logout"/></svg>End demo</button>
+    <input type="hidden" name="_csrf" value="uk0O1fhQ3iOgeY5iC1sY_Z_8F_KsIlZ67IWIcJa8dMo"><button class="btn il-mini qc-demo-end" type="submit"><svg class="ui-i " aria-hidden="true"><use href="#ui-logout"/></svg>End demo</button>
   </form>
 </div>
 
@@ -171,7 +181,7 @@
       
       <div class="ui-head-actions">
 <a class="qc-round" href="https://homearvin.github.io/QUICK.CHECK/guide.html#p5" target="_blank" rel="noopener" title="How tests work"><svg class="ui-i " aria-hidden="true"><use href="#ui-help"/></svg><span class="ui-sr">How tests work</span></a>
-<button type="button" class="qc-round is-go" data-open="sheetNew" title="New test"><svg class="ui-i " aria-hidden="true"><use href="#ui-plus"/></svg><span class="ui-sr">New test</span></button>
+<button type="button" class="qc-headbtn" data-open="sheetNew"><svg class="ui-i " aria-hidden="true"><use href="#ui-plus"/></svg>New test</button>
 
 </div>
     </div>
@@ -199,55 +209,132 @@
     
     
 
-<div class="qc-filterbar">
-  <button type="button" class="qc-filter" data-open="sheetFilter"><span id="filterWord">All tests</span> ▾</button>
+
+
+
+
+<div class="qc-shelfbar">
+  <span class="qc-row-ico qc-shelf-subj il-c-go" role="img" title="Science" aria-label="Subject: Science"><svg class="ui-i " aria-hidden="true"><use href="#ui-subj-science"/></svg></span>
+  <label class="ui-sr" for="shelfClass">Class</label>
+  <select class="qc-pick-cls" id="shelfClass" onchange="location.search = '?class=' + encodeURIComponent(this.value)">
+    
+    <option value="Grade 7 – Sampaguita (Simple scorebook)" selected>Grade 7 – Sampaguita</option>
+    
+  </select>
   
+  <span class="qc-findbox"><svg class="ui-i " aria-hidden="true"><use href="#ui-search"/></svg>
+    <label class="ui-sr" for="shelfFind">Find a test in this class</label>
+    <input class="qc-pick-find" id="shelfFind" type="search" placeholder="Find a test…" autocomplete="off"></span>
 </div>
 
 
-<div class="qc-list" id="testRows">
+
+<div class="qc-shelfwrap" id="shelfWrap" data-key="Grade 7 – Sampaguita (Simple scorebook)|">
+<div class="qc-shelfgrid" id="shelfGrid">
+<div class="qc-shelf" id="testRows">
   
-  <a class="qc-row" href="tests_sample-science-quiz.html" data-filter="check" data-class="Grade 7 – Sampaguita (Simple scorebook)">
-    <span class="qc-row-ico"><svg class="ui-i " aria-hidden="true"><use href="#ui-file"/></svg></span>
-    <span class="qc-row-t"><b>Science 7 – Quarter 1 Quiz</b>
-      <small>Grade 7 – Sampaguita · 20 items</small>
-      <small class="qc-status is-go">→ 8 of 10 checked</small></span>
-    <span class="qc-row-go" aria-hidden="true">›</span>
-  </a>
   
+  
+  <section class="qc-group" data-band="June 2026">
+    <h2 class="qc-band">
+      <button type="button" class="qc-band-btn" id="bandBtn1" aria-expanded="true" aria-controls="band1">
+        <span class="qc-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        <b>June 2026</b>
+        
+        <em>1 test</em>
+        
+        <em class="qc-band-found" hidden></em>
+      </button>
+    </h2>
+    <div class="qc-band-rows" id="band1" role="group" aria-labelledby="bandBtn1" >
+      
+      
+<div class="qc-place is-test" title="Science 7 – Quarter 1 Quiz" data-find="science 7 – quarter 1 quiz " data-test="sample-science-quiz">
+  <button type="button" class="qc-place-sel" data-select="sample-science-quiz" aria-pressed="false" aria-controls="testDetail">
+    
+    <span class="qc-place-n"><b>Science 7 – Quarter 1 Quiz</b>
+      <small><span class="qc-said">8 of 10 papers checked</span><span class="qc-when"><span class="qc-sep"> · </span>15 Jun</span></small></span>
+    <span class="qc-place-more" aria-hidden="true"><svg class="ui-i " aria-hidden="true"><use href="#ui-dots"/></svg></span>
+  </button>
+  <span class="qc-place-acts">
+    <a class="qc-ibtn" href="tests_sample-science-quiz_edit.html" title="Edit test" aria-label="Edit Science 7 – Quarter 1 Quiz"><svg class="ui-i " aria-hidden="true"><use href="#ui-edit"/></svg></a>
+    
+    <a class="qc-ibtn" href="results_sample-science-quiz.html" title="View results" aria-label="View results of Science 7 – Quarter 1 Quiz"><svg class="ui-i " aria-hidden="true"><use href="#ui-chart"/></svg></a>
+    
+  </span>
 </div>
-<p class="qc-none" id="noneLeft" hidden>No tests here.</p>
-
-
-
-<div class="qc-sheet" id="sheetFilter" role="dialog" aria-modal="true" aria-labelledby="sheetFilterH" hidden>
-  <div class="qc-sheet-in"><span class="qc-grab"></span>
-    <div class="qc-sheet-h"><b id="sheetFilterH">Tests</b><button type="button" class="qc-link" data-close>Done</button></div>
-    <div class="qc-list">
       
-      <button type="button" class="qc-row qc-opt is-on" data-pick-filter="all" data-word="All tests">
-        <span class="qc-row-t"><b>All tests</b></span><span class="qc-count">1</span><span class="qc-tick" aria-hidden="true">✓</span></button>
-      
-      <button type="button" class="qc-row qc-opt " data-pick-filter="check" data-word="Ready to check">
-        <span class="qc-row-t"><b>Ready to check</b></span><span class="qc-count">1</span><span class="qc-tick" aria-hidden="true">✓</span></button>
-      
-      <button type="button" class="qc-row qc-opt " data-pick-filter="setup" data-word="Needs setup">
-        <span class="qc-row-t"><b>Needs setup</b></span><span class="qc-count">0</span><span class="qc-tick" aria-hidden="true">✓</span></button>
-      
-      <button type="button" class="qc-row qc-opt " data-pick-filter="done" data-word="Finished">
-        <span class="qc-row-t"><b>Finished</b></span><span class="qc-count">0</span><span class="qc-tick" aria-hidden="true">✓</span></button>
       
     </div>
-  </div>
-</div>
+  </section>
+  
 
+  
+
+  
+  <p class="qc-none" id="noneLeft" hidden>No test in Grade 7 – Sampaguita matches that.</p>
+</div><aside class="qc-detail" id="testDetail" aria-label="Selected test">
+  <div class="qc-detail-shade" data-detail-close></div>
+  <div class="qc-detail-in">
+    <span class="qc-grab" aria-hidden="true"></span>
+    <p class="qc-detail-blank" id="detailBlank"><svg class="ui-i " aria-hidden="true"><use href="#ui-file"/></svg><span>Select a test to see its details.</span></p>
+    
+    
+    
+    
+    <div class="qc-detail-one" data-detail="sample-science-quiz" hidden>
+      <div class="qc-detail-h">
+        <p class="qc-detail-eyebrow">Selected test</p>
+        <button type="button" class="qc-detail-x" data-detail-close aria-label="Close details"><svg class="ui-i " aria-hidden="true"><use href="#ui-x"/></svg></button>
+      </div>
+      <h2 class="qc-detail-t" id="detailT1" tabindex="-1">Science 7 – Quarter 1 Quiz</h2>
+      <p class="qc-detail-meta">Grade 7 – Sampaguita · made 15 Jun</p>
+      <p><span class="qc-dtag is-check">Checking</span></p>
+      
+      <div class="qc-detail-prog">
+        <span id="detailP1"><b>8 of 10</b> papers checked</span>
+        <span class="qc-pbar" role="progressbar" aria-labelledby="detailP1" aria-valuemin="0" aria-valuemax="10" aria-valuenow="8"><i style="width: 80%"></i></span>
+      </div>
+      
+      
+
+      <a class="qc-pill qc-detail-open" href="tests_sample-science-quiz.html">Open test</a>
+      <div class="qc-detail-acts">
+        <a class="qc-btn2" href="tests_sample-science-quiz_edit.html"><svg class="ui-i " aria-hidden="true"><use href="#ui-edit"/></svg>Edit test</a>
+        
+        <a class="qc-btn2" href="results_sample-science-quiz.html"><svg class="ui-i " aria-hidden="true"><use href="#ui-chart"/></svg>View results</a>
+        
+      </div>
+      
+
+      <details class="qc-detail-more il-dropmenu">
+        <summary class="btn ghost"><svg class="ui-i " aria-hidden="true"><use href="#ui-dots"/></svg>More</summary>
+        <div class="il-dropmenu-panel is-left">
+          <a href="#" data-demo-missing="/tests/sample-science-quiz/copy"><svg class="ui-i " aria-hidden="true"><use href="#ui-copy"/></svg>Give to my other classes</a>
+          
+          <a href="tests_sample-science-quiz_saved.html"><svg class="ui-i " aria-hidden="true"><use href="#ui-save"/></svg>Checked papers</a>
+          <a href="tests_sample-science-quiz_analysis.html"><svg class="ui-i " aria-hidden="true"><use href="#ui-list"/></svg>Item analysis</a>
+          
+          <form method="post" action="#" data-demo-action="/tests/sample-science-quiz/delete"
+                data-confirm="Delete “Science 7 – Quarter 1 Quiz”? Its answer key, checked papers and photos will be removed. Scores already written to a separate class record stay there." data-confirm-action="Delete test">
+            <input type="hidden" name="_csrf" value="uk0O1fhQ3iOgeY5iC1sY_Z_8F_KsIlZ67IWIcJa8dMo">
+            <button type="submit" class="is-danger"><svg class="ui-i " aria-hidden="true"><use href="#ui-trash"/></svg>Delete test…</button>
+          </form>
+        </div>
+      </details>
+    </div>
+    
+  </div>
+</aside>
+</div>
+</div>
 
 
 
 
 <form class="qc-sheet" id="sheetNew" role="dialog" aria-modal="true" aria-labelledby="sheetNewH" hidden
       method="post" action="#" data-demo-action="/tests/new">
-  <input type="hidden" name="_csrf" value="bUtpPSVQCQXmA3oHQ9ChBTsUrGHb_1OJT2xpfydn41w">
+  <input type="hidden" name="_csrf" value="uk0O1fhQ3iOgeY5iC1sY_Z_8F_KsIlZ67IWIcJa8dMo">
   <input type="hidden" name="answer_layout" value="single">
   <input type="hidden" name="num_items" id="ntItems" value="20">
   <input type="hidden" name="choice_set" id="ntChoices" value="A-D">
@@ -260,6 +347,7 @@
     <button type="button" class="qc-row qc-pickrow" data-open="sheetNtClass">
       <span class="qc-row-t"><b id="ntClassWord">Grade 7 – Sampaguita</b>
         <small id="ntClassSub">10 learners</small></span><span class="qc-row-go">›</span></button>
+    
     <span class="qc-label">Answer sheet</span>
     <button type="button" class="qc-row qc-pickrow" data-open="sheetNtSheet">
       <span class="qc-row-t"><b id="ntSheetWord">20 items</b><small id="ntSheetSub">A B C D</small></span><span class="qc-row-go">›</span></button>
@@ -272,7 +360,8 @@
         <select class="qc-field" name="slot" id="ntSlot" aria-label="Column"></select>
       </div>
     </div>
-    <p class="qc-hint" id="ntHint">Scores go into this class's list in QuickCheck.</p>
+    
+    <span class="ui-hintwrap qc-createtip"><button class="ui-hint" type="button" aria-expanded="false" aria-label="What is this? — where the scores go"><svg class="ui-i " aria-hidden="true"><use href="#ui-help"/></svg></button><span class="ui-pop" role="tooltip" id="ntHint" hidden>Scores go into this class's list in QuickCheck.</span></span>
     <button type="submit" class="qc-pill">Create</button>
     <a class="qc-link qc-more" href="tests_new.html">An exam with parts, or more options</a>
   </div>
@@ -296,8 +385,8 @@
 
 <div class="qc-sheet" id="sheetNtSheet" role="dialog" aria-modal="true" aria-labelledby="sheetNtSheetH" hidden>
   <div class="qc-sheet-in"><span class="qc-grab"></span>
-    <div class="qc-sheet-h"><b id="sheetNtSheetH">Answer sheet</b><button type="button" class="qc-link" data-back="sheetNew">Done</button></div>
-    <p class="qc-hint">Every sheet prints the way it is named here.</p>
+    <div class="qc-sheet-h"><b id="sheetNtSheetH">Answer sheet<span class="ui-hintwrap"><button class="ui-hint" type="button" aria-expanded="false"
+  aria-label="What is this? — answer sheets"><svg class="ui-i " aria-hidden="true"><use href="#ui-help"/></svg></button><span class="ui-pop" role="tooltip" hidden>Every sheet prints the way it is named here.</span></span></b><button type="button" class="qc-link" data-back="sheetNew">Done</button></div>
     <div class="qc-list qc-scroll">
       
       
@@ -354,6 +443,13 @@
 </div>
 
 
+<style>
+  .qc-also { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .qc-also-one { display: flex; gap: 7px; align-items: center; padding: 7px 11px;
+    border: 1px solid var(--ui-line, #dcdcdc); border-radius: 999px; font-size: 13.5px; }
+  .qc-also-one[hidden] { display: none; }
+</style>
+
 <script>
   // Sheets: open from data-open, close on Done / Cancel / the dim area; a list sheet opened from
   // the New test sheet goes back to it. Filters show only the matching rows.
@@ -375,32 +471,137 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
     if (location.hash === '#new') show('sheetNew');
 
-    var want = { filter: 'all', cls: '' };
-    function apply() {
-      var shown = 0;
-      document.querySelectorAll('#testRows .qc-row').forEach(function (r) {
-        var ok = (want.filter === 'all' || r.dataset.filter === want.filter) && (!want.cls || r.dataset.class === want.cls);
-        r.hidden = !ok; if (ok) shown++;
+    // ---- Groups that open and close (WAI-ARIA disclosure: a real button, aria-expanded) ----
+    // Several can be open at once. Her choice is kept for this class and term on this device,
+    // in sessionStorage only: opening a group never saves anything.
+    var wrap = document.getElementById('shelfWrap');
+    var store = 'qcShelf:' + (wrap ? wrap.dataset.key : '');
+    var finding = false;
+    function remembered() { try { return JSON.parse(sessionStorage.getItem(store) || 'null'); } catch (e) { return null; } }
+    function remember() {
+      if (finding) return;                       // a search opens groups for her; not her choice
+      var open = {};
+      document.querySelectorAll('#testRows .qc-band-btn').forEach(function (b) {
+        open[b.closest('.qc-group').dataset.band] = b.getAttribute('aria-expanded') === 'true';
       });
-      var none = document.getElementById('noneLeft'); if (none) none.hidden = shown > 0;
+      try { sessionStorage.setItem(store, JSON.stringify(open)); } catch (e) { /* private mode */ }
     }
-    function pickIn(list, btn) { list.querySelectorAll('.qc-opt').forEach(function (x) { x.classList.toggle('is-on', x === btn); }); }
-    document.querySelectorAll('[data-pick-filter]').forEach(function (btn) {
-      btn.addEventListener('click', function () { want.filter = btn.dataset.pickFilter; pickIn(btn.parentNode, btn);
-        document.getElementById('filterWord').textContent = btn.dataset.word; apply(); hide(); });
+    function setOpen(btn, on) {
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = !on;
+    }
+    var kept = new URLSearchParams(location.search).get('test') ? null : remembered();
+    if (kept) document.querySelectorAll('#testRows .qc-band-btn').forEach(function (b) {
+      var band = b.closest('.qc-group').dataset.band;
+      if (band in kept) setOpen(b, kept[band]);
     });
-    document.querySelectorAll('[data-pick-class]').forEach(function (btn) {
-      btn.addEventListener('click', function () { want.cls = btn.dataset.pickClass; pickIn(btn.parentNode, btn);
-        document.getElementById('classWord').textContent = btn.dataset.word; apply(); hide(); });
+    document.querySelectorAll('#testRows .qc-band-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setOpen(b, b.getAttribute('aria-expanded') !== 'true'); remember();
+      });
     });
+
+    // ---- Search: only this class and term. A group with a match opens and says how many;
+    // a group with none steps aside. Clearing the box puts her own open groups back. ----
+    var find = document.getElementById('shelfFind'), before = null;
+    if (find) find.addEventListener('input', function () {
+      var want = this.value.trim().toLowerCase(), shown = 0;
+      if (want && !finding) {
+        before = {}; finding = true;
+        document.querySelectorAll('#testRows .qc-band-btn').forEach(function (b) { before[b.id] = b.getAttribute('aria-expanded') === 'true'; });
+      }
+      document.querySelectorAll('#testRows .qc-group').forEach(function (g) {
+        var hits = 0;
+        g.querySelectorAll('.qc-place').forEach(function (r) {
+          var ok = !want || (r.dataset.find || '').indexOf(want) >= 0;
+          r.hidden = !ok; if (ok) hits++;
+        });
+        shown += hits;
+        var btn = g.querySelector('.qc-band-btn'), found = g.querySelector('.qc-band-found');
+        g.hidden = !!want && !hits;
+        if (found) { found.hidden = !want || !hits; found.textContent = hits + (hits === 1 ? ' match' : ' matches'); }
+        if (want && hits) setOpen(btn, true);
+        if (!want && before) setOpen(btn, !!before[btn.id]);
+      });
+      if (!want) { finding = false; before = null; }
+      var none = document.getElementById('noneLeft'); if (none) none.hidden = !want || shown > 0;
+    });
+
+    // ---- Selecting a test. A row's main area selects it; it never opens or edits it. Its
+    // details show in the side panel, or — when the panel is a bottom sheet (phone, narrow
+    // window) — slide up over the list, closing on Close, the dim area, Escape or Back. ----
+    var panel = document.getElementById('testDetail'), lastTrigger = null, pushed = false;
+    function isSheet() { return panel && getComputedStyle(panel).position === 'fixed'; }
+    function select(id, trigger) {
+      if (!panel) return;
+      var one = panel.querySelector('[data-detail="' + id + '"]');
+      if (!one) return;
+      panel.querySelectorAll('[data-detail]').forEach(function (d) { d.hidden = d !== one; });
+      document.getElementById('detailBlank').hidden = true;
+      document.querySelectorAll('#testRows .qc-place-sel').forEach(function (b) {
+        var on = b.dataset.select === id;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.closest('.qc-place').classList.toggle('is-sel', on);
+      });
+      lastTrigger = trigger || null;
+      if (isSheet()) {
+        // Over the bottom bar: the page's own layer would keep it underneath (as the New
+        // test sheet, moved to <body> above). It goes back beside the list on close.
+        document.body.appendChild(panel);
+        panel.classList.add('is-open'); document.body.classList.add('qc-sheet-open');
+        if (!pushed) { history.pushState({ qcDetail: id }, ''); pushed = true; }
+        one.querySelector('.qc-detail-t').focus();
+      }
+    }
+    function deselect(fromBack) {
+      if (!panel) return;
+      panel.querySelectorAll('[data-detail]').forEach(function (d) { d.hidden = true; });
+      document.getElementById('detailBlank').hidden = false;
+      document.querySelectorAll('#testRows .qc-place-sel').forEach(function (b) {
+        b.setAttribute('aria-pressed', 'false'); b.closest('.qc-place').classList.remove('is-sel');
+      });
+      var wasOpen = panel.classList.contains('is-open');
+      panel.classList.remove('is-open'); document.body.classList.remove('qc-sheet-open');
+      var grid = document.getElementById('shelfGrid');
+      if (grid && panel.parentNode !== grid) grid.appendChild(panel);
+      panel.querySelectorAll('details[open]').forEach(function (d) { d.open = false; });
+      if (pushed && !fromBack) { pushed = false; history.back(); } else { pushed = false; }
+      if (lastTrigger && (wasOpen || !fromBack)) lastTrigger.focus();
+    }
+    document.addEventListener('click', function (e) {
+      var s = e.target.closest('[data-select]');
+      if (s) { select(s.dataset.select, s); return; }
+      if (e.target.closest('[data-detail-close]')) deselect(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !panel) return;
+      // An open More menu closes first, and menus.js does that (the shared menu rule).
+      if (panel.querySelector('details[open]') || (e.target.closest && e.target.closest('.il-dropmenu'))) return;
+      if (panel.classList.contains('is-open') || panel.querySelector('[data-detail]:not([hidden])')) deselect(false);
+    });
+    window.addEventListener('popstate', function () { if (pushed) deselect(true); });
+    // Arriving with ?test=<id> (from a test's own page) selects it.
+    var asked = new URLSearchParams(location.search).get('test');
+    if (asked && !isSheet()) select(asked, document.querySelector('[data-select="' + asked + '"]'));
 
     // New test: the class and sheet rows fill the hidden fields the full form would send.
     var SLOTS = {"Performance Task": {"PT1": "N", "PT2": "O", "PT3": "P"}, "Summative / Exam": {"ST1": "T", "ST2": "U", "TE": "V"}, "Written Works": {"WW1": "F", "WW2": "G", "WW3": "H", "WW4": "I", "WW5": "J"}};
     var STRUCTURES = {};
+    // {class: {term: {column: the test that already fills it in}}} — server._slots_in_use.
+    var TAKEN = {"Grade 7 \u2013 Sampaguita (Simple scorebook)": {"TERM1": {"WW1": "Science 7 \u2013 Quarter 1 Quiz"}}};
     var name = document.getElementById('ntName');
     var named = false;
     if (name) name.addEventListener('input', function () { named = true; });
-    function fill(select, values) { if (!select) return; select.innerHTML = ''; values.forEach(function (v) { var o = document.createElement('option'); o.textContent = v; select.appendChild(o); }); }
+    // `label` only changes what the teacher reads; the value sent is always the column itself.
+    function fill(select, values, label) {
+      if (!select) return;
+      select.innerHTML = '';
+      values.forEach(function (v) {
+        var o = document.createElement('option');
+        o.value = v; o.textContent = label ? label(v) : v;
+        select.appendChild(o);
+      });
+    }
     function recordFor(cls, mode) {
       var box = document.getElementById('ntRecord'); if (!box) return;
       var deped = mode !== 'simple';
@@ -414,17 +615,37 @@
     function slotsFor(cls) {
       var cat = document.getElementById('ntCat'); if (!cat) return;
       var st = STRUCTURES[cls];
-      fill(document.getElementById('ntSlot'), st ? (st.categories[cat.value] || []) : Object.keys(SLOTS[cat.value] || {}));
+      var term = document.getElementById('ntTerm');
+      // A column another test of this class already fills in says whose it is: two tests in
+      // one column write their scores over each other (server._slots_in_use).
+      var taken = ((TAKEN[cls] || {})[term ? term.value : '']) || {};
+      fill(document.getElementById('ntSlot'),
+           st ? (st.categories[cat.value] || []) : Object.keys(SLOTS[cat.value] || {}),
+           function (v) { return taken[v] ? v + ' — used by ' + taken[v] : v; });
+    }
+
+    // The class this test is FOR cannot also be given a copy of it.
+    function syncAlso(cls) {
+      var boxes = document.querySelectorAll('.qc-also-one');
+      if (!boxes.length) return;
+      boxes.forEach(function (box) {
+        var input = box.querySelector('input');
+        box.hidden = box.dataset.class === cls;
+        if (box.hidden) input.checked = false;
+      });
     }
     var cat = document.getElementById('ntCat');
     if (cat) cat.addEventListener('change', function () { slotsFor(document.getElementById('ntClass').value); });
+    var ntTerm = document.getElementById('ntTerm');
+    if (ntTerm) ntTerm.addEventListener('change', function () { slotsFor(document.getElementById('ntClass').value); });
     document.querySelectorAll('[data-nt-class]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         document.getElementById('ntClass').value = btn.dataset.ntClass;
         document.getElementById('ntClassWord').textContent = btn.querySelector('b').textContent;
         document.getElementById('ntClassSub').textContent = btn.dataset.learners + ' learners';
         if (!named) name.value = btn.dataset.name;
-        pickIn(btn.parentNode, btn); recordFor(btn.dataset.ntClass, btn.dataset.mode); show('sheetNew');
+        pickIn(btn.parentNode, btn); recordFor(btn.dataset.ntClass, btn.dataset.mode);
+        syncAlso(btn.dataset.ntClass); show('sheetNew');
       });
     });
     document.querySelectorAll('[data-nt-sheet]').forEach(function (btn) {
@@ -437,7 +658,7 @@
       });
     });
     var first = document.querySelector('[data-nt-class].is-on');
-    if (first) recordFor(first.dataset.ntClass, first.dataset.mode);
+    if (first) { recordFor(first.dataset.ntClass, first.dataset.mode); syncAlso(first.dataset.ntClass); }
   }());
 </script>
 
@@ -488,7 +709,7 @@
   <div class="qc-demo-foot">
     
     <form method="post" action="#" data-demo-action="/demo/end">
-      <input type="hidden" name="_csrf" value="bUtpPSVQCQXmA3oHQ9ChBTsUrGHb_1OJT2xpfydn41w"><button class="btn ghost il-mini" type="submit"><svg class="ui-i " aria-hidden="true"><use href="#ui-logout"/></svg>End demo · see prices</button>
+      <input type="hidden" name="_csrf" value="uk0O1fhQ3iOgeY5iC1sY_Z_8F_KsIlZ67IWIcJa8dMo"><button class="btn ghost il-mini" type="submit"><svg class="ui-i " aria-hidden="true"><use href="#ui-logout"/></svg>End demo · see prices</button>
     </form>
   </div>
 </details>
@@ -530,7 +751,7 @@
 
 
 <nav class="qc-pane" aria-label="Main navigation" title="Click to show the names">
-  <a class="qc-pane-brand" href="index.html" title="QuickCheck Pro 2.16.1">
+  <a class="qc-pane-brand" href="index.html" title="QuickCheck Pro 2.18.0">
     <span class="qc-pane-mark"><svg class="ui-i " aria-hidden="true"><use href="#ui-check"/></svg></span><span class="qc-pane-word">QuickCheck</span></a>
   <a class="qc-pane-check " href="tests_sample-science-quiz_scan.html" data-key="3" title="Check papers (3)" >
     <span class="qc-pane-ico"><svg class="ui-i " aria-hidden="true"><use href="#ui-camera"/></svg></span><span class="qc-pane-word">Check papers</span></a>
@@ -562,10 +783,10 @@
 <footer class="qc-status" aria-label="Phone and sync">
   
   
-  <div class="qc-verse-line is-laptop" data-verse="Isaiah 43:2|morning" title="Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.">
+  <div class="qc-verse-line is-laptop" data-verse="Deuteronomy 31:6|morning" title="Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.">
   <span class="qc-verse-mark" aria-hidden="true">❝</span>
-  <div class="qc-verse-run" role="note" aria-label="Good morning: When you pass through the waters, I will be with you; And through the rivers, they shall not overflow you. When you walk through the fire, you shall not be burned, Nor shall the flame scorch you. Isaiah 43:2">
-    <span aria-hidden="true">When you pass through the waters, I will be with you; And through the rivers, they shall not overflow you. When you walk through the fire, you shall not be burned, Nor shall the flame scorch you. — <b>Isaiah 43:2</b> <small>NKJV</small></span>
+  <div class="qc-verse-run" role="note" aria-label="Good morning: Be strong and of good courage, do not fear nor be afraid of them; for the LORD your God, He is the One who goes with you. He will not leave you nor forsake you. Deuteronomy 31:6">
+    <span aria-hidden="true">Be strong and of good courage, do not fear nor be afraid of them; for the LORD your God, He is the One who goes with you. He will not leave you nor forsake you. — <b>Deuteronomy 31:6</b> <small>NKJV</small></span>
   </div>
   <button class="qc-verse-x" type="button" aria-label="Hide this verse until the next one" title="Hide until the next verse">×</button>
 </div>
@@ -588,7 +809,7 @@
 </script>
 <script>
   (function () {
-    var token = "bUtpPSVQCQXmA3oHQ9ChBTsUrGHb_1OJT2xpfydn41w";
+    var token = "uk0O1fhQ3iOgeY5iC1sY_Z_8F_KsIlZ67IWIcJa8dMo";
     document.querySelectorAll('form[method="post"], form[method="POST"]').forEach(function (form) {
       if (form.querySelector('input[name="_csrf"]')) return;
       var input = document.createElement('input');

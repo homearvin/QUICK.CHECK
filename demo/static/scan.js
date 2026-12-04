@@ -61,6 +61,7 @@
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
 
   var retakeOf = null;         // the paper a "Take it again" photo takes the place of
+  var guidedShot = false;      // this photo came from the guided camera (aim.js), not a file
 
   // ---- photos waiting on this phone are kept until the computer has them ------------
   // IndexedDB, one record per photo, for this test only. If the browser won't keep
@@ -95,7 +96,7 @@
       put: function (job) {
         return run('readwrite', function (s) {
           return s.put({ clientId: job.clientId, test: test, file: job.file, name: job.file.name || 'photo.jpg',
-                         replace: job.replace || null, at: Date.now() });
+                         replace: job.replace || null, guided: !!job.guided, at: Date.now() });
         }).then(function (ok) { job.kept = ok !== null; });
       },
       drop: function (job) { return run('readwrite', function (s) { return s['delete'](job.clientId); }); },
@@ -112,11 +113,12 @@
     if (!list.length) return;
     list.forEach(function (file, i) {
       var job = { file: file, clientId: newId(), state: link === 'up' ? 'waiting' : 'held', tries: 0, error: '',
-                  replace: i === 0 ? retakeOf : null };
+                  replace: i === 0 ? retakeOf : null, guided: guidedShot };
       jobs.push(job);
       kept.put(job);
     });
     retakeOf = null;
+    guidedShot = false;
     if (list.length > 1 || bulk.total) { bulk.total += list.length; }
     render();
     pump();
@@ -159,7 +161,7 @@
           if (bulk.total) bulk.done++;
           rows = res.d.rows || rows;
           counts = res.d.counts || counts;
-          arrived(res.d.added || []);
+          arrived(res.d.added || [], job.guided);
         } else if (!res.d && res.status < 500) {
           // Not QuickCheck's answer: the computer wants this phone signed in again
           // (a security check or the PIN page). Retrying can't help until it is.
@@ -248,7 +250,10 @@
   document.addEventListener('visibilitychange', wake);
   window.addEventListener('pageshow', wake);
 
-  function arrived(added) {
+  // guided: the guided camera took this photo (aim.js). Its papers never pull the teacher
+  // off to another page — the camera is still in their hands, and a phone that slept for a
+  // moment must not come back on a paper's page instead of the camera.
+  function arrived(added, guided) {
     var row = added[0];
     tick(row && row.status === 'retake');
     if (!row) return;
@@ -256,6 +261,15 @@
     pill.hidden = false;
     pill.textContent = 'Paper ' + row.n + (row.status === 'retake' ? ' ✗' : ' ✓');
     pill.className = 'fx-pill' + (row.status === 'retake' ? ' is-bad' : '');
+    // A paper from the guided camera: its word goes on the camera itself, so the pile keeps
+    // moving, and the papers that need a teacher are opened afterwards from the list — the
+    // way a gallery of photos already works. If the camera has closed since (the phone
+    // slept, the app went away), the word is shown here instead, but still no page is left.
+    if (guided) {
+      if (window.QCAim && window.QCAim.isOpen()) window.QCAim.said(row);
+      else showCheck(row);
+      return;
+    }
     if (bulk.total) return;                     // a whole gallery: the list says it all
     // On a phone, one paper at a time: a photo that was read opens its checked view —
     // the marks, the score, whose it is, anything to decide — with Save & next paper.
@@ -268,10 +282,11 @@
   }
 
   // ---- straight after each photo: green, amber or red, full screen ----------------
-  // The phone's own camera can't show QuickCheck's guide while the photo is taken (a
-  // browser only lets a page use the camera itself on a secure address), so the check
-  // comes the moment the photo arrives — about a second — with the four corner squares
-  // showing which ones the photo caught.
+  // The phone's own camera app can't show QuickCheck's guide while the photo is taken, so
+  // the check comes the moment the photo arrives — about a second — with the four corner
+  // squares showing which ones the photo caught. (QuickCheck's guided camera, aim.js, does
+  // show that guide live; every photo still gets this word afterwards, from the real
+  // reading rather than from a live frame.)
   var WORTH_A_LOOK = { sheet: true, many_unclear: true, blurry: true };
   var checkTimer = null;
 
@@ -487,7 +502,7 @@
     if (!left.length) return;
     left.sort(function (a, b) { return a.at - b.at; }).forEach(function (r) {
       jobs.push({ file: r.file, clientId: r.clientId, state: 'waiting', tries: 0, error: '',
-                  replace: r.replace, kept: true });
+                  replace: r.replace, guided: !!r.guided, kept: true });
     });
     qcToast(left.length === 1 ? 'Sending 1 photo kept on this phone' : 'Sending ' + left.length + ' photos kept on this phone');
     render();
@@ -496,4 +511,22 @@
 
   if ($('linkAction')) $('linkAction').addEventListener('click', function () { location.reload(); });
   render();
+
+  // ---- the guided camera (aim.js) ---------------------------------------------------
+  // It only takes photos. Everything after the shutter stays here: sending them one by
+  // one, keeping them on the phone until the computer has them, the counters, and the
+  // green/amber/red word straight afterwards. A photo it hands over is a photo like any
+  // other, so there is one road in and nothing to keep in step.
+  window.QCScan = {
+    // replaceId: the paper this photo takes the place of, when the camera is taking one
+    // again — the same paper, not a second paper for the same learner.
+    add: function (file, replaceId) {
+      retakeOf = replaceId || null;
+      guidedShot = true;
+      add([file]);
+    },
+    wakeAudio: wakeAudio,
+    tick: tick,
+    waiting: function () { return jobs.length; }
+  };
 })();

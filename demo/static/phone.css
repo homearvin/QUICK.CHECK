@@ -75,13 +75,180 @@ body.qc-new .ui-head-actions { flex: none; display: flex; gap: 8px; }   /* the h
   border-top: 1px solid var(--ui-line); }
 .qc-list .qc-row:first-child { border-top: 0; }
 .qc-row:active { background: var(--il-go-soft); }
-.qc-row-ico { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--il-go-soft); color: var(--il-go); }
+/* Green unless the row wears a subject's colour pair (il-c-*, iconlook.css). */
+.qc-row-ico { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--il-tile-bg, var(--il-go-soft)); color: var(--il-tile-ink, var(--il-go)); }
 .qc-row-ico.is-quiet { background: var(--ui-panel); color: var(--ui-muted); }
 .qc-row-ico .ui-i { width: 20px; height: 20px; }
 .qc-row-t { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .qc-row-t b { font-size: 16px; }
-.qc-row-t small { font-size: 13px; color: var(--ui-muted); overflow-wrap: anywhere; }
+.qc-row-t small { font-size: 13px; color: var(--ui-muted); }   /* one line, then "...": ui.css */
 .qc-row-go { font-size: 26px; line-height: 1; color: var(--ui-muted); }
+
+/* The Tests list carries more than a phone row has room for: a class heading, a pill saying where
+   the test is, how far it has got and the next step. The laptop shows them (desktop.css); here the
+   phone keeps its two small lines and leaves them out. One list, two readings. */
+.qc-grp, .qc-tag, .qc-prog, .qc-do, .qc-sec-n { display: none; }
+
+/* ---- The shelf: one class, one term, that class record's own columns ----------------
+   Redesigned 3 Dec 2026 (QuickCheck_Expandable_Tests_UIUX_Master_Spec): the columns sit in
+   groups that open and close — Written Works, Performance Tasks, Summative / Exam — each a
+   full-width button saying how many of its columns hold a test. Rows are compact lines, not
+   cards. A test's row selects it; its details are a sheet from the bottom here, and a panel
+   beside the list where the page is wide enough (the @container rule below, which a laptop
+   window always is). Spacing on the 4px scale; radii 16 outside, 8-12 inside. */
+.qc-shelfbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.qc-shelf-subj { flex: none; width: 44px; height: 44px; }
+.qc-pick-cls { flex: 1; min-width: 150px; height: 44px; border-radius: 12px; border: 1px solid var(--ui-line);
+  background: var(--ui-paper); padding: 0 10px; font: 600 16px var(--ui-font); color: var(--ui-ink); }
+.qc-terms { display: flex; gap: 2px; padding: 2px; background: var(--ui-panel);
+  border: 1px solid var(--ui-line); border-radius: 12px; }
+.qc-terms a { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px;
+  padding: 0 12px; border-radius: 10px; font: 700 14px var(--ui-font); color: var(--ui-muted); text-decoration: none;
+  white-space: nowrap; }
+.qc-terms a.is-on { background: var(--il-go); color: #fff; }
+.qc-terms-n { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--ui-amber-bg, #fdf3e0);
+  color: var(--ui-amber); font-size: 12px; text-align: center; }
+.qc-findbox { position: relative; flex: 1; min-width: 160px; display: flex; align-items: center; }
+.qc-findbox > .ui-i { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--ui-muted); pointer-events: none; }
+.qc-pick-find { width: 100%; height: 44px; border-radius: 12px; border: 1px solid var(--ui-line);
+  background: var(--ui-paper); padding: 0 12px 0 38px; font: 16px var(--ui-font); color: var(--ui-ink); }
+:is(.qc-pick-cls, .qc-pick-find, .qc-terms a):focus-visible { outline: 3px solid var(--il-go-hi); outline-offset: 2px; }
+
+.qc-shelfwrap { container-type: inline-size; }
+.qc-shelf { display: grid; gap: 12px; }
+.qc-group { background: var(--ui-paper); border: 1px solid var(--ui-line); border-radius: 16px; overflow: hidden; }
+.qc-group[hidden] { display: none; }
+.qc-band { margin: 0; font: inherit; }
+.qc-band-btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 16px;
+  border: 0; background: none; font: inherit; color: var(--ui-ink); text-align: left; cursor: pointer; }
+.qc-band-btn b { font: 700 16px/1.3 var(--ui-font); }
+.qc-band-btn em { font-style: normal; font-size: 14px; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+.qc-band-btn em:first-of-type { margin-left: auto; }
+.qc-band-found { padding: 2px 8px; border-radius: 999px; background: var(--il-go-soft); color: var(--il-go) !important; font-weight: 700; }
+.qc-band-found[hidden] { display: none; }
+.qc-band-btn:focus-visible { outline: 3px solid var(--il-go-hi); outline-offset: -3px; border-radius: 16px; }
+.qc-chev { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: var(--ui-muted);
+  transform: rotate(-90deg); transition: transform var(--il-dur-fade) var(--il-ease); }
+.qc-chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.qc-band-btn[aria-expanded="true"] .qc-chev { transform: none; }
+.qc-group.is-warn .qc-band-btn b { color: var(--ui-amber); }
+.qc-band-rows { border-top: 1px solid var(--ui-line); }
+.qc-band-rows[hidden] { display: none; }
+
+/* One place a row. Code fixed on the left, the words, then the row's own buttons. */
+.qc-place { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 4px 12px 4px 16px;
+  border-top: 1px solid var(--ui-line-2); color: var(--ui-ink); position: relative; }
+.qc-place:first-child { border-top: 0; }
+.qc-place[hidden] { display: none; }
+.qc-place-sel { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 4px 0;
+  border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.qc-place-sel:focus-visible { outline: 3px solid var(--il-go-hi); outline-offset: 2px; border-radius: 8px; }
+.qc-code { flex: none; width: 44px; font: 700 12.5px var(--ui-font); letter-spacing: .03em; text-align: center; padding: 4px 0;
+  border-radius: 8px; background: var(--il-go-soft); color: var(--il-go); }
+.qc-place-n { flex: 1; min-width: 0; display: grid; gap: 2px; }
+/* A teacher's own name, as she typed it: two lines at most in the list, whole in the details. */
+.qc-place-n b { font: 600 15px/1.35 var(--ui-font); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.qc-place-n small { font-size: 13.5px; line-height: 1.4; color: var(--ui-muted); }
+.qc-said { font-variant-numeric: tabular-nums; }
+.qc-said.is-attn { color: var(--ui-amber); font-weight: 700; }
+.qc-when { display: none; }                      /* the laptop has room for the date; a phone has not */
+.qc-place-more { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--ui-muted); }
+.qc-place-more .ui-i { width: 20px; height: 20px; }
+.qc-place-acts { display: none; }                /* on a phone the sheet carries the actions */
+.qc-place.is-test.is-attn { box-shadow: inset 3px 0 0 var(--ui-amber); }
+/* Selected: tinted AND barred AND aria-pressed — never the colour alone. */
+.qc-place.is-test.is-sel { background: var(--il-go-soft); box-shadow: inset 4px 0 0 var(--il-go); }
+.qc-place.is-test.is-sel .qc-code { background: var(--il-go); color: #fff; }
+
+/* A column with no test yet: the code, plain words, and one button that says what it does. */
+.qc-place.is-free .qc-code { background: var(--ui-panel); color: var(--ui-muted); border: 1px solid var(--ui-line); }
+.qc-empty-word { font-size: 14.5px; color: var(--ui-muted); }
+.qc-addbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border-radius: 10px; border: 1px solid var(--ui-line); background: var(--ui-paper); color: var(--il-go);
+  font: 700 14px var(--ui-font); text-decoration: none; cursor: pointer; }
+.qc-addbtn .ui-i { width: 16px; height: 16px; }
+.qc-addbtn:active { background: var(--il-go-soft); }
+.qc-addbtn:focus-visible { outline: 3px solid var(--il-go-hi); outline-offset: 2px; }
+.qc-shelf-none { display: grid; justify-items: start; gap: 10px; padding: 20px; background: var(--ui-paper);
+  border: 1px solid var(--ui-line); border-radius: 16px; }
+
+/* ---- The selected test: a sheet from the bottom (phone, narrow window) ---- */
+.qc-detail { position: fixed; inset: 0; z-index: 80; display: none; align-items: flex-end; }
+.qc-detail.is-open { display: flex; }
+.qc-detail-shade { position: absolute; inset: 0; background: rgba(9, 24, 21, .48); }
+.qc-detail-in { position: relative; width: 100%; max-height: calc(100% - 40px); overflow-y: auto; display: grid; gap: 12px;
+  align-content: start; background: var(--ui-paper); border-radius: 20px 20px 0 0;
+  padding: 10px max(20px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  animation: qc-up var(--il-dur-enter) var(--il-ease); }
+.qc-detail-blank { display: none; }
+.qc-detail-one { display: grid; gap: 12px; }
+.qc-detail-one[hidden] { display: none; }
+.qc-detail-one > p { margin: 0; }
+.qc-detail-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.qc-detail-eyebrow { margin: 0; font: 700 12.5px var(--ui-font); letter-spacing: .05em; text-transform: uppercase; color: var(--ui-muted); }
+.qc-detail-x { width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: none; color: var(--ui-muted); cursor: pointer; }
+.qc-detail-x .ui-i { width: 20px; height: 20px; }
+.qc-detail-x:focus-visible { outline: 3px solid var(--il-go-hi); }
+.qc-detail-t { margin: 0; font: 700 20px/1.3 var(--ui-font); overflow-wrap: anywhere; }
+.qc-detail-t:focus { outline: none; }
+.qc-detail-t:focus-visible { outline: 3px solid var(--il-go-hi); outline-offset: 2px; border-radius: 4px; }
+.qc-detail-meta { font-size: 14.5px; color: var(--ui-muted); }
+.qc-dtag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 999px;
+  font: 700 13px var(--ui-font); background: var(--ui-panel); color: var(--ui-muted); }
+.qc-dtag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.qc-dtag.is-key { background: var(--ui-amber-bg, #fdf3e0); color: var(--ui-amber); }
+.qc-dtag.is-print { background: #e8f1fa; color: #1f5f99; }
+.qc-dtag.is-check { background: var(--il-go-soft); color: var(--il-go); }
+.qc-detail-prog { display: grid; gap: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.qc-pbar { display: block; height: 8px; border-radius: 999px; background: var(--ui-line-2); overflow: hidden; }
+.qc-pbar i { display: block; height: 100%; border-radius: inherit; background: var(--il-go); }
+.qc-detail-note { font-size: 14.5px; color: var(--ui-muted); }
+.qc-detail-note a { color: var(--il-go); font-weight: 700; }
+.qc-detail-open { margin-top: 4px; }
+.qc-detail-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 8px; }
+.qc-btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--ui-line); background: var(--ui-paper); color: var(--ui-ink);
+  font: 700 14.5px var(--ui-font); text-decoration: none; white-space: nowrap; }
+.qc-btn2 .ui-i { width: 18px; height: 18px; color: var(--ui-muted); }
+.qc-btn2.is-off { color: var(--ui-faint); background: var(--ui-panel); cursor: not-allowed; }
+.qc-detail-why { margin: -4px 0 0; font-size: 13.5px; color: var(--ui-muted); }
+.qc-detail-more { border-top: 1px solid var(--ui-line); padding-top: 4px; }
+.qc-detail-more > summary { display: inline-flex; align-items: center; gap: 8px; }
+.qc-detail-more > summary .ui-i { width: 18px; height: 18px; }
+/* The shared menu (iconlook.css .il-dropmenu), opened in place: a panel that floats would be cut
+   off at the bottom of the sheet. */
+.qc-detail-more .il-dropmenu-panel { position: static; margin-top: 6px; box-shadow: none; }
+:is(.qc-btn2, .qc-detail-open):focus-visible {
+  outline: 3px solid var(--il-go-hi); outline-offset: 2px; }
+
+/* ---- Wide enough for two columns: the details sit beside the list, always there ---- */
+/* The wrap is the container; the grid inside it is what changes shape. */
+.qc-shelfgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.qc-ibtn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: var(--ui-muted);
+  text-decoration: none; }
+.qc-ibtn .ui-i { width: 20px; height: 20px; }
+.qc-ibtn:hover { background: var(--ui-paper); color: var(--il-go); box-shadow: inset 0 0 0 1px var(--ui-line); }
+.qc-ibtn:focus-visible { outline: 3px solid var(--il-go-hi); outline-offset: 1px; }
+.qc-ibtn.is-off { color: var(--ui-line); cursor: not-allowed; }
+.qc-ibtn.is-off:hover { background: none; box-shadow: none; color: var(--ui-line); }
+@container (min-width: 740px) {
+  .qc-shelfgrid { grid-template-columns: minmax(0, 1fr) clamp(280px, 36%, 360px); }
+  .qc-detail { position: sticky; inset: auto; top: 16px; z-index: auto; display: block; }
+  .qc-detail-shade, .qc-grab, .qc-detail-x { display: none; }
+  .qc-detail-in { max-height: calc(100vh - 120px); border: 1px solid var(--ui-line); border-radius: 16px;
+    padding: 20px; animation: none; }
+  .qc-detail-blank { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 0; font-size: 14.5px; color: var(--ui-muted); }
+  .qc-detail-blank[hidden] { display: none; }
+  .qc-detail-blank .ui-i { width: 20px; height: 20px; flex: none; }
+  .qc-place-more { display: none; }
+  .qc-place-acts { display: flex; gap: 4px; flex: none; }
+  .qc-place:hover { background: var(--ui-teal-wash); }
+  .qc-place.is-test.is-sel:hover { background: var(--il-go-soft); }
+}
+
 
 /* An empty list: round icon, bold title, one line, one button. */
 .qc-empty { background: var(--ui-paper); border: 1px solid var(--ui-line); border-radius: 18px; padding: 28px 20px; display: grid; gap: 8px;
@@ -91,6 +258,13 @@ body.qc-new .ui-head-actions { flex: none; display: flex; gap: 8px; }   /* the h
 .qc-empty b { font-size: 18px; }
 .qc-empty p { margin: 0; color: var(--ui-muted); font-size: 14px; max-width: 32ch; }
 .qc-empty .qc-pill { width: auto; margin-top: 6px; }
+
+/* A labelled header button (Tests: New test) beside the round ones. */
+.qc-headbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0;
+  background: var(--il-go); color: #fff; font: 700 15px var(--ui-font); white-space: nowrap; cursor: pointer; text-decoration: none; }
+.qc-headbtn .ui-i { width: 18px; height: 18px; }
+.qc-headbtn:hover { background: var(--il-go-dark); }
+.qc-headbtn:focus-visible { outline: 3px solid var(--il-go-hi); outline-offset: 2px; }
 
 /* Round buttons in a page header (? help, + add), as in the reference app. */
 .qc-round { width: 44px; height: 44px; border-radius: 50%; display: inline-grid; place-items: center; border: 1px solid var(--ui-line);
@@ -327,13 +501,116 @@ body.qc-new .il-home, body.qc-new .main > .qc-banner { margin-top: 0; }
 .qc-rgroup-h h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ui-ink); }
 .qc-rgroup-h span { font-size: 13.5px; color: var(--ui-muted); }
 .qc-rgroup-h .is-warn { color: var(--ui-amber); }
-.qc-rrow { min-height: 60px; }
-.qc-rrow .qc-row-t b { overflow-wrap: anywhere; }
+.qc-rrow { min-height: 60px; }   /* a result's test name: two lines, then "...": ui.css */
 .qc-rmeter { display: none; flex: none; width: 120px; height: 8px; border-radius: 99px; background: var(--ui-line-2); overflow: hidden; }
 .qc-rmeter i { display: block; height: 100%; border-radius: inherit; background: var(--il-go-hi); }
 .qc-rmeter.is-warn i { background: var(--ui-amber); }
 .qc-rrow .qc-chip { flex: none; min-width: 72px; justify-content: center; font-variant-numeric: tabular-nums; }
 .qc-empty-find { margin: 0; padding: 18px; text-align: center; color: var(--ui-muted); }
+
+/* ---------- Results, the simple version (Arvin, 4 Dec 2026) ----------
+   "Simple, like an elementary student can understand it." One mark for a learner's group,
+   used everywhere on these two pages: a colour AND a symbol (✓ passed, ! needs help,
+   ? not checked), so it still reads printed in black and white or by colour-blind eyes. */
+.qc-mk { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%;
+  font: 800 15px/1 var(--il-font); }
+.qc-mk.is-pass { background: var(--il-go); color: #fff; }
+.qc-mk.is-help { background: var(--ui-amber); color: #fff; }
+.qc-mk.is-wait { background: var(--ui-line-2); color: var(--ui-muted); border: 2px dashed var(--ui-faint); }
+
+/* a test's page: how did my class do? */
+.qc-rs { display: grid; gap: 14px; margin-bottom: 8px; padding: 18px; border: 1px solid var(--ui-line);
+  border-radius: 18px; background: var(--ui-paper); }
+.qc-rs-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.qc-rs-big div { display: grid; justify-items: center; gap: 4px; padding: 12px 6px; border-radius: 14px; text-align: center; }
+.qc-rs-big b { font: 800 34px/1 var(--il-font); font-variant-numeric: tabular-nums; }
+.qc-rs-big span { font-size: 14px; font-weight: 700; }
+.qc-rs-big .is-pass { background: var(--il-go-soft); color: var(--il-go); }
+.qc-rs-big .is-help { background: var(--ui-amber-bg); color: var(--ui-amber); }
+.qc-rs-big .is-wait { background: var(--ui-line-2); color: var(--ui-muted); }
+.qc-rs-people { display: flex; flex-wrap: wrap; gap: 6px; }
+.qc-rs-people .qc-mk { cursor: pointer; }
+.qc-rs-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 0; font-size: 13.5px; color: var(--ui-muted); }
+.qc-rs-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.qc-rs-key .qc-mk { width: 22px; height: 22px; font-size: 12px; }
+.qc-rs-who { font-weight: 700; color: var(--ui-ink); }
+.qc-rs-goal { display: grid; gap: 8px; }
+.qc-rs-goal p { margin: 0 0 18px; font-size: 15px; }
+.qc-rs-goal small { font-size: 13px; color: var(--ui-muted); }
+.qc-rs-track { position: relative; height: 22px; border-radius: 99px; background: var(--ui-line-2); }
+.qc-rs-track i { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; border-radius: 99px;
+  background: var(--ui-amber); }
+.qc-rs-track i.is-ok { background: var(--il-go); }
+.qc-rs-track em { padding-left: 10px; font: 700 13px var(--ui-font); font-style: normal; color: #fff; }
+.qc-rs-track b { position: absolute; top: -7px; bottom: -7px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--ui-ink); }
+.qc-rs-track b span { position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+  font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+
+/* what to do next: numbered steps, each a whole-row link */
+.qc-rs-h { margin: 28px 0 10px; font: 700 17px var(--il-font); color: var(--ui-ink); }
+.qc-rs-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.qc-rs-steps li > a, .qc-rs-steps li.is-done { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px;
+  border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-paper); color: inherit; text-decoration: none; }
+.qc-rs-steps li > a:hover { border-color: var(--il-go); background: var(--il-go-soft); }
+.qc-rs-num { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--il-go); color: #fff; font: 800 16px var(--il-font); }
+.qc-rs-steps .is-done .qc-rs-num { background: var(--il-go-soft); color: var(--il-go); }
+.qc-rs-t { display: grid; flex: 1; min-width: 0; }
+.qc-rs-t b { font-size: 16px; }
+.qc-rs-t small, .qc-rs-nm small { overflow: hidden; font-size: 13.5px; color: var(--ui-muted); text-overflow: ellipsis; white-space: nowrap; }
+.qc-rs-go { flex: none; font-weight: 700; color: var(--il-go); white-space: nowrap; }
+
+/* who needs me? the learners, one group at a time */
+.qc-rs-lhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.qc-rs-lhead .qc-rs-h { margin-bottom: 0; }
+.qc-rs-lhead + * { margin-top: 10px; }
+.qc-rs-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.qc-rs-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px;
+  border: 1px solid var(--ui-line); border-radius: 99px; background: var(--ui-paper); font: 700 14px var(--ui-font); color: var(--ui-ink); cursor: pointer; }
+.qc-rs-tabs button[aria-pressed="true"] { border-color: var(--ui-ink); background: var(--ui-ink); color: #fff; }
+.qc-rs-tabs .qc-mk { width: 24px; height: 24px; font-size: 12px; }
+.qc-rs-list { overflow: hidden; border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-paper); }
+/* every row draws its top line and is pulled up 1px: the first visible one's line hides
+   under the list's own border (overflow: hidden), whichever group is showing */
+.qc-rs-row { display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: -1px; padding: 8px 16px;
+  border-top: 1px solid var(--ui-line-2); color: inherit; text-decoration: none; }
+.qc-rs-row[hidden] { display: none; }
+a.qc-rs-row:hover { background: var(--il-go-soft); }
+.qc-rs-nm { display: grid; flex: 1; min-width: 0; }
+.qc-rs-nm b { overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.qc-rs-sc { flex: none; font-size: 14px; color: var(--ui-muted); white-space: nowrap; }
+.qc-rs-sc b { font-size: 16px; color: var(--ui-ink); font-variant-numeric: tabular-nums; }
+.qc-rs-none { margin: 0; padding: 18px; color: var(--ui-muted); }
+
+/* teach these questions again: one card each, a dot per learner */
+.qc-rs-qs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.qc-rs-q { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-paper); }
+.qc-rs-q > b { font: 800 18px var(--il-font); }
+.qc-rs-q p { margin: 0; font-size: 15px; }
+.qc-rs-q small { font-size: 13px; color: var(--ui-muted); }
+.qc-rs-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.qc-rs-dots i { width: 10px; height: 10px; border: 1px solid var(--ui-line); border-radius: 50%; background: var(--ui-line-2); }
+.qc-rs-dots i.is-r { border-color: var(--il-go); background: var(--il-go); }
+
+/* the Results list: look at these first, and each class's score on each test as bars */
+.qc-look { display: grid; gap: 8px; margin-bottom: 8px; }
+.qc-look h2 { margin: 0 0 2px; padding: 0 4px; font-size: 18px; font-weight: 800; color: var(--ui-ink); }
+.qc-look .qc-row .qc-mk { margin-right: 2px; }
+.qc-trend { display: grid; gap: 6px; padding: 14px 16px 12px; border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-paper); }
+.qc-trend-plot { position: relative; display: flex; align-items: flex-end; gap: 12px; height: 110px; margin-top: 18px;
+  border-bottom: 2px solid var(--ui-line); }
+.qc-trend-bar { position: relative; flex: 1; max-width: 96px; height: 100%; color: inherit; text-decoration: none; }
+.qc-trend-bar i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px 8px 0 0; background: var(--il-go); }
+.qc-trend-bar.is-low i { background: var(--ui-amber); }
+.qc-trend-bar b { position: absolute; left: 0; right: 0; font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+.qc-trend-goal { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--ui-ink); opacity: .55; pointer-events: none; }
+.qc-trend-goal span { position: absolute; right: 0; bottom: 3px; font-size: 12px; font-weight: 700; }
+.qc-trend-names { display: flex; gap: 12px; }
+.qc-trend-names span { flex: 1; max-width: 96px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  font-size: 12px; line-height: 1.3; text-align: center; color: var(--ui-muted); }
+.qc-trend p { margin: 4px 0 0; font-size: 15px; font-weight: 700; }
+.qc-trend .is-up { color: var(--il-go); } .qc-trend .is-down { color: var(--ui-amber); }
+.qc-trend small { font-size: 12.5px; color: var(--ui-muted); }
 
 /* ---------- Loading skeleton (skeleton.js, Arvin 11 Nov 2026) ----------
    The new look's pages drawn as grey shapes with the page's own parts, so each shape sits where

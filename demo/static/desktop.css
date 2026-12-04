@@ -132,7 +132,10 @@
   body.qc-new .qc-rgroups { gap: 32px; }
   body.qc-new .qc-rgroup-h h2 { font-size: 21px; }
   body.qc-new .qc-rgroup-h span { font-size: 15px; }
-  body.qc-new .qc-rmeter { display: block; width: 160px; }
+  /* 96px, not 160: the pill beside it now says "below 75%" in words (house rule 7), and at
+     160 that pushed a real test name onto a second line — measured at 1400px, the row went
+     from 72px to 98px. The bar is a glance, the name is what she is looking for. */
+  body.qc-new .qc-rmeter { display: block; width: 96px; }
   body.qc-new .qc-rrow { min-height: 64px; padding-inline: 20px; }
   body.qc-new .qc-rrow:hover { background: var(--ui-teal-wash); }
   body.qc-new .qc-rrow .qc-chip { font-size: 15px; min-width: 84px; }
@@ -140,16 +143,90 @@
   body.qc-new .qc-feat .qc-feat-gives { font-size: 16.5px; }
   body.qc-new .qc-side-t { font-size: 15px; }
   body.qc-new .qc-side-sub { font-size: 13px; }
-  body.qc-new :is(.qc-tiles, #testRows, #classRows) {
+  body.qc-new .qc-tiles {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--qc-gap); align-items: stretch;
     background: none; border: 0; border-radius: 0; overflow: visible; }
-  body.qc-new .qc-tile, body.qc-new :is(#testRows, #classRows) > .qc-row {
+  body.qc-new .qc-tile {
     min-height: 116px; padding: 20px; border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-paper);
     transition: border-color var(--il-dur-fade) var(--il-ease), box-shadow var(--il-dur-fade) var(--il-ease); }
-  body.qc-new :is(#testRows, #classRows) > .qc-row { align-items: flex-start; }
+  body.qc-new .qc-tile:hover { border-color: var(--qc-mint); box-shadow: 0 6px 18px rgba(10, 80, 74, .08); }
+  /* Tests and Classes are ONE PER ROW on the laptop, as Results already is just above
+     and as the phone has always been. Three cards across left a teacher's own name
+     ("FIRST QUARTERLY EXAMINATION IN MATHEMATICS 10 - Patterns and Algebra") only two
+     or three words of width once names were held to two lines (ui.css). Home's tiles
+     keep the shared three-column grid: their words are ours and they are short. */
+  body.qc-new :is(#testRows, #classRows) > .qc-row { min-height: 64px; padding-inline: 20px; }
+  body.qc-new :is(#testRows, #classRows) > .qc-row:hover { background: var(--ui-teal-wash); }
   body.qc-new :is(#testRows, #classRows) > .qc-row[hidden] { display: none; }
-  body.qc-new .qc-tile:hover, body.qc-new :is(#testRows, #classRows) > .qc-row:hover {
-    border-color: var(--qc-mint); box-shadow: 0 6px 18px rgba(10, 80, 74, .08); }
+
+  /* ---- The shelf, on a laptop ---------------------------------------------------------
+     The same groups as the phone (phone.css), with the room a laptop has: the class, the
+     terms and the search on one line, the date back on each row, and — from 740px of page,
+     which every laptop window has — the selected test's details in a panel beside the list
+     instead of a sheet (phone.css @container). Nothing else changes: one list, two widths. */
+  body.qc-new .qc-shelfbar { flex-wrap: nowrap; }
+  body.qc-new .qc-pick-cls { flex: 0 1 280px; min-width: 160px; font-size: 15px; }
+  body.qc-new .qc-findbox { flex: 1 1 200px; max-width: 280px; min-width: 150px; margin-left: auto; }
+  body.qc-new .qc-pick-find { font-size: 15px; }
+  body.qc-new .qc-when { display: inline; }
+  body.qc-new .qc-band-btn { padding-inline: 20px; }
+  body.qc-new .qc-place { padding-left: 20px; }
+
+  /* ---- Tests: grouped by class, and every row says what to do with it ----------------
+     A teacher opens this page to find one test among forty. So the list is grouped under the
+     class she teaches, and each row carries the four things that tell the tests apart: where
+     it is (the pill), how far it has got (the bar), when she made it, and the one step left.
+     The rows waiting on her are tinted and barred, so her eye reaches them before she reads.
+     The phone hides these pieces and keeps its two small lines (phone.css). */
+  body.qc-new #testRows > .qc-grp {
+    display: flex; align-items: center; gap: 11px; padding: 13px 20px 11px; background: var(--ui-panel);
+    border-top: 1px solid var(--ui-line); }
+  body.qc-new #testRows > .qc-grp:first-child { border-top: 0; }
+  body.qc-new #testRows > .qc-grp[hidden] { display: none; }
+  body.qc-new .qc-grp-av { flex: none; width: 30px; height: 30px; border-radius: 9px; background: var(--il-go);
+    color: #fff; display: grid; place-items: center; font: 800 11.5px/1 var(--ui-font); letter-spacing: .02em; }
+  body.qc-new .qc-grp-t { display: grid; gap: 1px; min-width: 0; }
+  body.qc-new .qc-grp-t b { font: 800 15.5px/1.2 var(--il-font); color: var(--ui-ink); }
+  body.qc-new .qc-grp-t small { font-size: 12.5px; color: var(--ui-muted); }
+  body.qc-new .qc-grp-n { margin-left: auto; padding: 4px 11px; border-radius: 999px;
+    background: var(--ui-amber-bg, #fdf3e0); color: var(--ui-amber); font: 700 12px var(--ui-font); }
+
+  body.qc-new #testRows > .qc-row {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr) 178px 142px 164px 14px;
+    align-items: center; column-gap: 14px; }
+  body.qc-new #testRows > .qc-row.is-attn { background: #fffdf6; box-shadow: inset 3px 0 0 var(--ui-amber); }
+  body.qc-new #testRows > .qc-row.is-attn:hover { background: #fff9eb; }
+  /* The phone's one-line status is said better here by the pill and the bar. */
+  body.qc-new #testRows > .qc-row .qc-status { display: none; }
+  body.qc-new .qc-sec-n { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 5px;
+    background: var(--ui-panel); border: 1px solid var(--ui-line); color: var(--ui-muted);
+    font: 700 11px/1.5 var(--ui-font); vertical-align: 1px; }
+
+  body.qc-new .qc-tag { display: inline-flex; align-items: center; gap: 7px; justify-self: start;
+    padding: 5px 12px; border-radius: 999px; font: 700 12.5px/1.3 var(--ui-font); }
+  body.qc-new .qc-tag:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+  body.qc-new .qc-tag.is-key { background: var(--ui-amber-bg, #fdf3e0); color: var(--ui-amber); }
+  body.qc-new .qc-tag.is-print { background: #e8f1fa; color: #1f6fb2; }
+  body.qc-new .qc-tag.is-check { background: var(--il-go-soft); color: var(--il-go); }
+  body.qc-new .qc-tag.is-done { background: var(--ui-panel); color: var(--ui-muted); border: 1px solid var(--ui-line); }
+
+  body.qc-new .qc-prog { display: block; font-size: 12.5px; color: var(--ui-muted); }
+  body.qc-new .qc-bar { display: block; height: 6px; margin-bottom: 5px; border-radius: 99px;
+    background: var(--ui-line-2, #eeefe9); overflow: hidden; }
+  body.qc-new .qc-bar > i { display: block; height: 100%; background: var(--qc-emerald, #00A86B); }
+  body.qc-new .qc-bar.is-late > i { background: var(--ui-amber); }
+
+  body.qc-new .qc-do { justify-self: end; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--ui-line);
+    background: var(--ui-paper); color: var(--ui-muted); font: 700 12.5px/1.2 var(--ui-font);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  body.qc-new #testRows > .qc-row.is-attn .qc-do,
+  body.qc-new #testRows > .qc-row:hover .qc-do { background: var(--il-go); border-color: var(--il-go); color: #fff; }
+
+  /* Below 1280px the next step and the bar would squeeze the name, so they step aside. */
+  @media (max-width: 1279px) {
+    body.qc-new #testRows > .qc-row { grid-template-columns: 40px minmax(0, 1fr) 170px 14px; }
+    body.qc-new :is(.qc-prog, .qc-do) { display: none; }
+  }
 }
 
 /* ---------- Step 2: the list beside a test's, a result's or a class's page (server._desk_list) ----------

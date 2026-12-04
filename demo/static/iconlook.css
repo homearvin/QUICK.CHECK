@@ -54,14 +54,19 @@ body { background: var(--il-ground); }
   opacity: 0; animation: il-ring 1.8s ease-out 2; pointer-events: none; }
 @keyframes il-ring { 0% { opacity: .9; transform: scale(.97); } 100% { opacity: 0; transform: scale(1.07); } }
 
-/* ---- Colour pairs for icon tiles and chips (chips: see the "Chips" block) ---- */
-.il-c-go { background: var(--il-go-soft); color: var(--il-go); }
-.il-c-sun { background: #fff1d1; color: #8a5600; }
-.il-c-sky { background: #e4effd; color: #2a62c4; }
-.il-c-lav { background: #ece9ff; color: #5b4bd6; }
-.il-c-rose { background: #ffe4e6; color: #b42a44; }
-.il-c-peach { background: #ffeadf; color: #c4511b; }
-.il-c-grey { background: #eef2f1; color: #566765; }
+/* ---- Colour pairs for icon tiles and chips (chips: see the "Chips" block) ----
+   Each pair also publishes itself as --il-tile-bg / --il-tile-ink, so a round icon
+   that sets its own colours (.qc-row-ico) can wear a pair without every pair having
+   to be written out again beside it. One subject, one pair: subjects.py. */
+.il-c-go { --il-tile-bg: var(--il-go-soft); --il-tile-ink: var(--il-go); }
+.il-c-sun { --il-tile-bg: #fff1d1; --il-tile-ink: #8a5600; }
+.il-c-sky { --il-tile-bg: #e4effd; --il-tile-ink: #2a62c4; }
+.il-c-lav { --il-tile-bg: #ece9ff; --il-tile-ink: #5b4bd6; }
+.il-c-rose { --il-tile-bg: #ffe4e6; --il-tile-ink: #b42a44; }
+.il-c-peach { --il-tile-bg: #ffeadf; --il-tile-ink: #c4511b; }
+.il-c-grey { --il-tile-bg: #eef2f1; --il-tile-ink: #566765; }
+.il-c-go, .il-c-sun, .il-c-sky, .il-c-lav, .il-c-rose, .il-c-peach, .il-c-grey {
+  background: var(--il-tile-bg); color: var(--il-tile-ink); }
 
 /* ---- Home ---- */
 .il-home { display: grid; }

@@ -108,20 +108,36 @@
     };
   })();
 
+  // A phone's camera writes a 12-megapixel, 2 MB photo; the reader is just as accurate
+  // on one 1600 px long (shrink.js, tested on 15 real papers). Shrinking BEFORE the photo
+  // is kept and sent makes all three slow parts smaller at once: what is written to this
+  // phone, what crosses the Wi-Fi, and what the computer draws back when the paper is
+  // opened. The row shows at once as "Getting ready…" so the shutter never feels stuck,
+  // and anything the browser cannot shrink is sent whole, exactly as before.
+  function smaller(file) {
+    return (window.QCShrink ? window.QCShrink.file(file) : Promise.resolve(file))
+      ["catch"](function () { return file; });
+  }
+
   function add(files) {
     var list = Array.prototype.slice.call(files || []);
     if (!list.length) return;
     list.forEach(function (file, i) {
-      var job = { file: file, clientId: newId(), state: link === 'up' ? 'waiting' : 'held', tries: 0, error: '',
+      var job = { file: file, clientId: newId(), state: 'sizing', tries: 0, error: '',
                   replace: i === 0 ? retakeOf : null, guided: guidedShot };
       jobs.push(job);
-      kept.put(job);
+      smaller(file).then(function (ready) {
+        job.file = ready;
+        job.state = link === 'up' ? 'waiting' : 'held';
+        kept.put(job);
+        render();
+        pump();
+      });
     });
     retakeOf = null;
     guidedShot = false;
     if (list.length > 1 || bulk.total) { bulk.total += list.length; }
     render();
-    pump();
   }
 
   function pump() {
@@ -130,7 +146,8 @@
       if (!job) break;
       send(job);
     }
-    if (!active && !jobs.some(function (j) { return j.state === 'waiting' || j.state === 'retry'; })) {
+    if (!active && !jobs.some(function (j) {
+          return j.state === 'waiting' || j.state === 'retry' || j.state === 'sizing'; })) {
       bulk = { total: 0, done: 0 };
       render();
     }
@@ -358,7 +375,8 @@
     var node = el(job.state === 'failed' ? 'button' : 'div', 'fx-row');
     node.appendChild(el('i', 'fx-thumb'));
     node.appendChild(el('span', 'fx-who', 'Paper ' + n));
-    var words = { waiting: ['Waiting', 'fx-wait'], sending: ['Sending…', 'fx-wait'],
+    var words = { sizing: ['Getting ready…', 'fx-wait'],
+                  waiting: ['Waiting', 'fx-wait'], sending: ['Sending…', 'fx-wait'],
                   retry: ['Wi-Fi slow · trying again', 'fx-warn'],
                   held: ['Kept on this phone · will send', 'fx-warn'],
                   failed: ['Not added · tap to try again', 'fx-bad'] }[job.state];

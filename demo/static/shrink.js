@@ -12,6 +12,12 @@
  *
  * Anything unexpected (an old browser, a PDF, a zip, a huge image that won't
  * decode) falls straight back to uploading the original file untouched.
+ *
+ * TWO ways in, one piece of shrinking:
+ *   - the laptop's Upload page submits an ordinary form, wired up at the bottom;
+ *   - the phone's camera page sends each photo on its own with fetch, so scan.js
+ *     calls window.QCShrink.file(photo) itself before keeping or sending it.
+ * Keep the size and the quality in this file only, so both ways stay the same.
  */
 (function () {
   "use strict";
@@ -20,10 +26,13 @@
   var QUALITY = 0.85;       // JPEG quality
   var MIN_BYTES = 400 * 1024;   // don't bother with files already small
 
-  // Old browser? Do nothing at all — the form keeps working as before.
-  var supported = typeof FileReader !== "undefined" &&
-                  typeof DataTransfer !== "undefined" &&
+  // Shrinking itself needs a canvas and promises. The form wiring also needs
+  // DataTransfer, to put the smaller files back into the file input — a phone
+  // sending with fetch does not, so a browser without it still gets the shrink.
+  var canShrink = typeof Promise !== "undefined" && typeof URL !== "undefined" &&
                   !!document.createElement("canvas").getContext;
+  var supported = canShrink && typeof FileReader !== "undefined" &&
+                  typeof DataTransfer !== "undefined";
 
   function shrinkOne(file) {
     return new Promise(function (resolve) {
@@ -126,6 +135,15 @@
         });
     });
   }
+
+  // The one way to make a photo smaller, for whoever is sending it.
+  window.QCShrink = {
+    maxEdge: MAX_EDGE,
+    file: function (file) {
+      if (!canShrink) return Promise.resolve(file);
+      return shrinkOne(file)["catch"](function () { return file; });
+    }
+  };
 
   if (!supported) return;
   document.addEventListener("DOMContentLoaded", function () {

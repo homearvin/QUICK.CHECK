@@ -15,14 +15,14 @@
   "/tests/sample-science-quiz/check/samples": "../s1/tests_sample-science-quiz_check.html"
  },
  "s1": {
-  "/tests/sample-science-quiz/glance/pf074a6b0f5c872c6": "../s2a/tests_sample-science-quiz_glance_p376705854a762122--back-check.html",
-  "/tests/sample-science-quiz/glance/p376705854a762122": "../s2b/tests_sample-science-quiz_glance_pf074a6b0f5c872c6--back-check.html"
+  "/tests/sample-science-quiz/glance/p63c31c62a17ada36": "../s2a/tests_sample-science-quiz_glance_p3310caeb5e217cf4--back-check.html",
+  "/tests/sample-science-quiz/glance/p3310caeb5e217cf4": "../s2b/tests_sample-science-quiz_glance_p63c31c62a17ada36--back-check.html"
  },
  "s2a": {
-  "/tests/sample-science-quiz/glance/p376705854a762122": "../s3/tests_sample-science-quiz_check.html"
+  "/tests/sample-science-quiz/glance/p3310caeb5e217cf4": "../s3/tests_sample-science-quiz_check.html"
  },
  "s2b": {
-  "/tests/sample-science-quiz/glance/pf074a6b0f5c872c6": "../s3/tests_sample-science-quiz_check.html"
+  "/tests/sample-science-quiz/glance/p63c31c62a17ada36": "../s3/tests_sample-science-quiz_check.html"
  },
  "s3": {
   "/tests/sample-science-quiz/done/save": "../s4/tests_sample-science-quiz_check.html"

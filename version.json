@@ -1,8 +1,10 @@
 {
-  "latest": "2.18.0",
-  "released": "2026-12-04",
+  "latest": "2.18.1",
+  "released": "2026-12-05",
   "download_url": "https://homearvin.github.io/QUICK.CHECK/#buy",
   "changes": [
+    "Checking with your phone over Wi-Fi is much faster. The photo your phone takes is about 2 MB; QuickCheck now makes it smaller before sending, as it has always done for photos you upload on the computer. About a fifth as much crosses the Wi-Fi, the paper opens quicker afterwards, and the scores are exactly the same — the reader sees no difference. This matters most on an iPhone, where QuickCheck runs on your computer and the phone is the camera.",
+    "Installing over an open QuickCheck no longer ends in a puzzling \"Access is denied\". Setup now says to close QuickCheck, where to look for it, and that your classes, tests and scores are safe whatever you choose — and if the program could not be replaced, it tells you so instead of saying it finished.",
     "Results are simpler. A test's results now open with three big numbers — how many passed, how many need help, and how many papers are not checked yet — and one circle for every learner: ✓ passed, ! needs help, ? not checked. Tap a circle to see who it is.",
     "Under that, What to do next: help these learners, teach these questions again, check the papers still missing. Each step takes you straight there.",
     "Learners are shown lowest score first, in three groups: Needs help, Passed and Not checked. Each question to teach again says how many got it right, the right answer, and the wrong answer most learners picked.",
@@ -12,24 +14,22 @@
     "Each test and class wears its subject's icon — Math, Science, English, Filipino, AP, EsP, TLE, MAPEH — read from the name you already typed.",
     "Long test and class names no longer stretch the page: they take two lines, and pointing at one shows the whole name.",
     "The guided camera now shows, sounds and buzzes the moment a paper is taken, and counts the papers you have taken, so you never take the same paper twice.",
-    "A deleted class can be put back for 30 days. And if your class records' folder cannot be reached when QuickCheck opens (OneDrive still signing in, a drive not connected), the Classes page now says so instead of looking empty — nothing has been deleted.",
-    "A class of more than 63 learners: the print screen now tells you before you print. A sheet carries the learner's number in a row of small squares, and those hold up to 63, so a learner numbered past that gets their name printed but not their number — QuickCheck then asks you whose that paper is, exactly as it does for a blank sheet. It now says which learners those are, with their names, instead of leaving you to find out while you check the papers. Their answers are read as well as everybody else's.",
-    "On the phone, QuickCheck now aims for you. Press Take a paper and its own camera opens: the sheet's four black corner squares light up as it catches them, and it takes the photo by itself the moment the whole sheet is in view and the picture is sharp. Slide the next paper under the phone and it takes that one too — there is nothing to tap."
+    "A deleted class can be put back for 30 days. And if your class records' folder cannot be reached when QuickCheck opens (OneDrive still signing in, a drive not connected), the Classes page now says so instead of looking empty — nothing has been deleted."
   ],
   "packages": {
     "pro": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.0/QuickCheckPro-2.18.0-portable.zip",
-      "sha256": "910a30aef70baa603567a8eb7302fdccb8025396ee89211b899add43105d4559",
-      "signature": "JkIqODgLPeWu2dtGrSgpsKkD6ya2f0B2yhUuHthQ/zY/tWvqnCneJwwS+88A4EpX5f32yaKVcueNck9XMo1tAQ==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.1/QuickCheckPro-2.18.1-portable.zip",
+      "sha256": "f6604bded60e3a64dfa65abd458303d6df33bdd9a929f12a948041b6539cf013",
+      "signature": "H8tomYTjvC7ugTaeZbCBWNfwiBJkZQQkfjJCZxFjKC+gaPsNWEHRXcrudR+hXRm3/AunLKapnJ0A7yKxG2S8AQ==",
       "exe": "QuickCheckPro.exe",
-      "size": 95601593
+      "size": 95603681
     },
     "basic": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.0/QuickCheckPro-2.18.0-portable.zip",
-      "sha256": "910a30aef70baa603567a8eb7302fdccb8025396ee89211b899add43105d4559",
-      "signature": "mgmLAjtXxq4MSmXcdoaRHWdfUVaVJdgiIIa9gPpcloT+TYKebHAf40ee5h1GoJh10zaqPe3zUSN5DziRe/VqCw==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.1/QuickCheckPro-2.18.1-portable.zip",
+      "sha256": "f6604bded60e3a64dfa65abd458303d6df33bdd9a929f12a948041b6539cf013",
+      "signature": "f8MSyLRFh30dxbnpwWzpI+u3RX2/IZVgSU4iKasQOriS5wEyt937QoqURhPGKLyJ4Ah5mTFdOAE2rckvbFluCw==",
       "exe": "QuickCheckPro.exe",
-      "size": 95601593
+      "size": 95603681
     }
   }
 }

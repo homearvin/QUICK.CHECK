@@ -92,7 +92,9 @@
   </ol>
 </nav>
 
-<form id="fxCsrf" hidden><input type="hidden" name="_csrf" value="tAjjdsiz3CwBfdSOG0M4qbK_WzY9to-5_QFJqQA18qk"></form>
+<form id="fxCsrf" hidden><input type="hidden" name="_csrf" value="RjxEA_5hhxO9aR1W41ly50J504h-dlb84jtyyh32Cgw"></form>
+
+
 
 
 <h1 class="ui-sr">Save papers · Science 7 – Quarter 1 Quiz</h1>
@@ -149,19 +151,33 @@
 <script src="../static/guide.js"></script>
 
 <script>
-  // Changing a name saves it at once; the suggestions after it follow on, so the list reloads.
   (function () {
     var url = "/tests/sample-science-quiz/done/learner";
-    document.querySelectorAll('.fx-name select').forEach(function (select) {
-      select.addEventListener('change', function () {
+    var controls = document.querySelectorAll('.fx-name select, [data-confirm-name], #saveReady');
+    document.querySelectorAll('.fx-name').forEach(function (row) {
+      var select = row.querySelector('select');
+      var confirm = row.querySelector('[data-confirm-name]');
+      var original = select.value;
+      function confirmName() {
         var data = new FormData();
         data.append('paper_id', select.dataset.paper);
         data.append('learner', select.value);
+        controls.forEach(function (control) { control.disabled = true; });
         fetch(url, { method: 'POST', body: data, credentials: 'same-origin', headers: { 'X-CSRF-Token': qcCsrf() } })
-          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-          .then(function (res) { if (res.ok) location.reload(); else qcToast(res.d.error || 'That name could not be saved.', 'bad'); })
-          .catch(function () { qcToast('That name could not be saved. Try again.', 'bad'); });
-      });
+          .then(function (response) {
+            return response.json().then(function (body) {
+              if (!response.ok || !body.rows) throw new Error('Name confirmation failed');
+              location.reload();
+            });
+          })
+          .catch(function () {
+            select.value = original;
+            controls.forEach(function (control) { control.disabled = false; });
+            qcToast('That name could not be confirmed. Try again.', 'bad');
+          });
+      }
+      select.addEventListener('change', confirmName);
+      if (confirm) confirm.addEventListener('click', confirmName);
     });
     var form = document.getElementById('saveForm');
     if (form) form.addEventListener('submit', function () {

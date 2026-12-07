@@ -318,7 +318,8 @@
     if (kind === 'good') {
       $('checkTitle').textContent = 'Good photo ✓';
       $('checkText').textContent = 'Paper ' + row.n + ' · ' +
-        (row.status === 'ready' ? 'every answer read' : 'read · ' + row.tag.toLowerCase() + ' later');
+        (row.status === 'ready' ? (row.suggested ? 'answers read · confirm name' : 'every answer read')
+          : 'read · ' + row.tag.toLowerCase() + ' later');
     } else {
       $('checkTitle').textContent = kind === 'bad' ? 'Take it again' : 'Read, but check this photo';
       $('checkText').textContent = row.reason;
@@ -362,9 +363,10 @@
     var node = el('a', 'fx-row');
     node.href = r.glance;
     node.appendChild(el('i', 'fx-thumb'));
-    node.appendChild(el('span', 'fx-who', 'Paper ' + r.n + (r.name ? ' · ' + r.name : '')));
+    node.appendChild(el('span', 'fx-who', 'Paper ' + r.n + (r.name && !r.suggested ? ' · ' + r.name : '')));
     var em;
-    if (r.status === 'ready') em = el('em', 'fx-ok', 'Ready ' + r.score + '/' + r.total);
+    if (r.status === 'ready' && r.suggested) em = el('em', 'fx-warn', 'Confirm name');
+    else if (r.status === 'ready') em = el('em', 'fx-ok', 'Ready ' + r.score + '/' + r.total);
     else if (r.status === 'retake') em = el('em', 'fx-bad', r.tag);
     else em = el('em', 'fx-warn', r.tag);
     node.appendChild(em);
@@ -421,7 +423,9 @@
     $('counter').textContent = cfg.savedCount + ' of ' + cfg.classSize + ' learners recorded · ' + rows.length + ' papers waiting';
     $('bottom').hidden = !rows.length;
     var waiting = counts.check + counts.retake;
+    var needsNames = rows.some(function (r) { return r.status === 'ready' && r.suggested; });
     var go = !rows.length ? 'Check and save'
+      : needsNames ? 'Review names and save'
       : waiting ? 'Check and save · ' + counts.ready + ' ready, ' + waiting + ' to look at'
       : 'Save ' + counts.ready + ' ready ' + (counts.ready === 1 ? 'paper' : 'papers');
     $('goDone').firstChild.textContent = go;

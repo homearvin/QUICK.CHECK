@@ -1,8 +1,11 @@
 {
-  "latest": "2.18.3",
-  "released": "2026-12-05",
+  "latest": "2.18.4",
+  "released": "2026-12-07",
   "download_url": "https://homearvin.github.io/QUICK.CHECK/#buy",
   "changes": [
+    "Moving to a new phone or laptop is easier. Restore takes a backup from any QuickCheck — free or activated, older or newer — even if the file was unzipped and zipped again, or renamed when it was sent through Messenger or Drive.",
+    "Restoring never changes whether this copy is activated, and it keeps this device's own choices, such as its camera and where its class records are saved.",
+    "On the phone, the Restore button now shows your files only, without the camera, and says plainly what to pick if the wrong file was chosen. New backups are named QuickCheck-backup.",
     "Long matching sheets have room between every answer row. QuickCheck recognizes the older crowded printouts and asks for a fresh sheet. Work already answered on an older matching sheet can be scored manually.",
     "QuickCheck checks whether printed answer rows line up in a photo. When several rows have shifted, it asks you to retake the photo before showing a score.",
     "QuickCheck asks you to confirm a learner if the small code on their answer sheet is missing or unreadable. Compare the suggested name with the paper on the Save screen, or pick the learner when checking one paper at a time. Papers with names QuickCheck could match from the code can still be saved together.",
@@ -11,25 +14,22 @@
     "Results are simpler. A test's results now open with three big numbers — how many passed, how many need help, and how many papers are not checked yet — and one circle for every learner: ✓ passed, ! needs help, ? not checked. Tap a circle to see who it is.",
     "Under that, What to do next: help these learners, teach these questions again, check the papers still missing. Each step takes you straight there.",
     "Learners are shown lowest score first, in three groups: Needs help, Passed and Not checked. Each question to teach again says how many got it right, the right answer, and the wrong answer most learners picked.",
-    "The Results list starts with the tests to look at first, and each class shows its score on every test as bars beside your passing mark, with one line saying if the class is doing better or worse than the test before.",
-    "The Tests page is now your class record's own shelf: pick a class and a term, and see Written Works, Performance Tasks and Summative / Exam with the test in each column. Each group folds away, and choosing a test shows its details beside the list (or from the bottom on a phone).",
-    "Make a test from an empty column and the form already has that term and column chosen.",
-    "Each test and class wears its subject's icon — Math, Science, English, Filipino, AP, EsP, TLE, MAPEH — read from the name you already typed."
+    "The Results list starts with the tests to look at first, and each class shows its score on every test as bars beside your passing mark, with one line saying if the class is doing better or worse than the test before."
   ],
   "packages": {
     "pro": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.3/QuickCheckPro-2.18.3-portable.zip",
-      "sha256": "613a0060424d8004757754629edd889ddc70d4646a647349c584ad3c10aaa651",
-      "signature": "0pyvcSpZ+25YEeOREwwXJ//2gcZM5+MNdWolSYMhIBtDoZsr0lKLuHQpFJBVF1lztvwaOi2Cu00l3cPGM6M8DQ==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.4/QuickCheckPro-2.18.4-portable.zip",
+      "sha256": "ec5dd9a086f2df94ffac465cb63160e024205ebeb1e76056062e7f6baadeb08b",
+      "signature": "OgRojUtyYWeWXXiaftujxhlSL990JxO4y/lMM2RecBqqaNPXKS0wFyPDv5wTza7KgWVprlQqflkoE+n+Dp7UDA==",
       "exe": "QuickCheckPro.exe",
-      "size": 96718798
+      "size": 95613174
     },
     "basic": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.3/QuickCheckPro-2.18.3-portable.zip",
-      "sha256": "613a0060424d8004757754629edd889ddc70d4646a647349c584ad3c10aaa651",
-      "signature": "mCGnlfAdsPK/oDy81V6FoWKB9FM7IDd5togYgu3xZld/cpLy4MQS0CbR+UbRuwHa7wqTIIxaVurg9MQclAnJBQ==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.18.4/QuickCheckPro-2.18.4-portable.zip",
+      "sha256": "ec5dd9a086f2df94ffac465cb63160e024205ebeb1e76056062e7f6baadeb08b",
+      "signature": "ywU4p9IseagSMauNwo4evVkGiKv1cZpBmotZ68Z0N8Xb6BXwPNsCZmxEjn9qmJlvMo6Er1Zqt/ISOm8y27ZiBA==",
       "exe": "QuickCheckPro.exe",
-      "size": 96718798
+      "size": 95613174
     }
   }
 }

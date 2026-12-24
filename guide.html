@@ -188,14 +188,14 @@ src="https://www.facebook.com/tr?id=638814851803925&ev=PageView&noscript=1"
   <div class="dl">
     <h2>Don't have QuickCheck yet?</h2>
     <p>This button downloads the app to your Windows computer. Nothing to sign up for.</p>
-    <a class="dlbtn js-download" href="https://github.com/homearvin/QUICK.CHECK/releases/download/v2.19.0/QuickCheckPro-2.19.0-portable.zip">
+    <a class="dlbtn js-download" href="https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.0/QuickCheckPro-2.20.0-portable.zip">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
       Download QuickCheck — free for good
     </a>
-    <p class="facts">Windows 10 or 11 · version <b class="js-dl-version">2.19.0</b> ·
+    <p class="facts">Windows 10 or 11 · version <b class="js-dl-version">2.20.0</b> ·
       <b class="js-dl-size">87 MB</b> zip file · free for good, no key needed.
       Part 1 below explains exactly what to do with the file.</p>
-    <p class="facts">Prefer an installer? <a href="https://github.com/homearvin/QUICK.CHECK/releases/download/v2.19.0/QuickCheckPro-2.19.0-setup.exe"><b>Download the installer (.exe)</b></a> —
+    <p class="facts">Prefer an installer? <a href="https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.0/QuickCheckPro-2.20.0-setup.exe"><b>Download the installer (.exe)</b></a> —
       it adds QuickCheck to the Start menu and to Windows Settings → Apps, so it can be uninstalled
       properly. No administrator password needed.</p>
   </div>
@@ -248,7 +248,7 @@ src="https://www.facebook.com/tr?id=638814851803925&ev=PageView&noscript=1"
       <li>The first start takes up to a minute. Then the QuickCheck window opens — that is the app.</li>
     </ol>
     <div class="note tip"><b>Or use the installer instead of the zip.</b>
-      <a href="https://github.com/homearvin/QUICK.CHECK/releases/download/v2.19.0/QuickCheckPro-2.19.0-setup.exe">Download the installer</a>, double-click it, and press
+      <a href="https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.0/QuickCheckPro-2.20.0-setup.exe">Download the installer</a>, double-click it, and press
       <span class="btnname">Next</span> until it finishes (the same blue Windows box may appear first —
       <span class="btnname">More info</span> → <span class="btnname">Run anyway</span>). Then open
       <b>QuickCheck Pro</b> from the <b>Start menu</b>. There is nothing to extract. To remove the program
@@ -334,12 +334,16 @@ src="https://www.facebook.com/tr?id=638814851803925&ev=PageView&noscript=1"
       <li>QuickCheck builds the Excel class record for you, and scores go straight into it.</li>
     </ol>
 
-    <p class="choice-h">Copy an existing e-class record</p>
+    <p class="choice-h">Use the class record you already have</p>
     <ol class="steps">
-      <li>Choose this if you already have a DepEd <b>.xlsx</b> e-class record.</li>
-      <li>Upload it, and QuickCheck uses it as the template — your own columns, your own format.</li>
-      <li>When you save scores later they go <b>into that same file</b>, in the right column, so you
-        don't retype anything.</li>
+      <li>On your laptop, in <span class="tab">My classes</span>, find <b>My DepEd class record</b> and
+        press <span class="btnname">Choose my Excel file</span>. Pick your DepEd <b>.xlsx</b> file. It
+        stays in the folder where you keep it.</li>
+      <li>Checked scores go <b>into that same file</b>, in the right column. Its formulas and design stay
+        as they are.</li>
+      <li>On the class page, <span class="btnname">Open in Excel</span> opens your file with the scores
+        in it. You can still type other scores yourself. If a paper has a different score from yours,
+        QuickCheck keeps yours and asks you.</li>
     </ol>
 
     <p class="choice-h">Simple scorebook</p>
@@ -693,9 +697,10 @@ src="https://www.facebook.com/tr?id=638814851803925&ev=PageView&noscript=1"
       straight on. Avoid shadows across the page. If it still fails, check the sheet was printed at
       100% and not shrunk.</p>
 
-    <p class="choice-h">"The class record is open in Excel"</p>
-    <p style="margin:0 0 14px; color:var(--ink-soft)">Close the file in Excel and press save again.
-      QuickCheck cannot write into a file while Excel has it open.</p>
+    <p class="choice-h">"Excel has this class record open"</p>
+    <p style="margin:0 0 14px; color:var(--ink-soft)">Scores from checked papers are kept in QuickCheck
+      and go in by themselves after you close the file in Excel. If you were typing scores on the class
+      page, close the file and press save again.</p>
 
     <p class="choice-h">The answer key was wrong after I checked the papers</p>
     <p style="margin:0 0 14px; color:var(--ink-soft)">Open the test's <span class="tab">Key</span>,

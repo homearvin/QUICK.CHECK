@@ -1,8 +1,12 @@
 {
-  "latest": "2.19.0",
-  "released": "2026-12-23",
+  "latest": "2.20.0",
+  "released": "2026-12-24",
   "download_url": "https://homearvin.github.io/QUICK.CHECK/#buy",
   "changes": [
+    "New on the laptop: use your own class record. In Classes, press Choose my Excel file and pick the DepEd record you already use. Scores from checked papers go straight into that file, where you keep it, and its formulas and design stay as they are.",
+    "Open in Excel opens that same file, with the scores in it. If it is open in Excel while you check papers, QuickCheck keeps the scores and adds them after you close it.",
+    "You can still type scores yourself, in Excel or on the class page. If a paper has a different score from the one in your record, QuickCheck keeps yours and asks you.",
+    "DepEd's new 2026-2027 class records can now be added. Before, QuickCheck refused them and said it could not find the learners.",
     "New: Counts, for your school's own exam form. Open a test's results and choose Counts to see how many learners got each score and how many missed each item (NE), with N, the mean, the MPS, and how many are above and below the mean. Copy each column straight into your form — highest or lowest score first, in one column or two halves — or download it as Excel.",
     "DepEd's new 2026-2027 three-term class records now work fully: Written Works 1 to 5, Performance Tasks 1 to 3, and the summative tests and term exam, for Science, Math, English, Filipino, AP, EPP-TLE, MAPEH and GMRC / Values Education. Before, most of these files showed no Performance Tasks, and GMRC was missing two groups. Tests you already linked keep their columns.",
     "Back up now makes a small file — a few MB instead of up to 1 GB — with your classes, names, scores, answer keys and Excel class records. The photos of checked papers are left out; every paper still opens, drawn from the answers QuickCheck read. Need the photos too? Use Back up with photos, just under the button.",
@@ -10,26 +14,22 @@
     "Moving to a new phone or laptop is easier. Restore takes a backup from any QuickCheck — free or activated, older or newer — even if the file was unzipped and zipped again, or renamed when it was sent through Messenger or Drive.",
     "Restoring never changes whether this copy is activated, and it keeps this device's own choices, such as its camera and where its class records are saved.",
     "On the phone, the Restore button now shows your files only, without the camera, and says plainly what to pick if the wrong file was chosen. New backups are named QuickCheck-backup.",
-    "Long matching sheets have room between every answer row. QuickCheck recognizes the older crowded printouts and asks for a fresh sheet. Work already answered on an older matching sheet can be scored manually.",
-    "QuickCheck checks whether printed answer rows line up in a photo. When several rows have shifted, it asks you to retake the photo before showing a score.",
-    "QuickCheck asks you to confirm a learner if the small code on their answer sheet is missing or unreadable. Compare the suggested name with the paper on the Save screen, or pick the learner when checking one paper at a time. Papers with names QuickCheck could match from the code can still be saved together.",
-    "Checking with your phone over Wi-Fi is much faster. The photo your phone takes is about 2 MB; QuickCheck now makes it smaller before sending, as it has always done for photos you upload on the computer. About a fifth as much crosses the Wi-Fi, the paper opens quicker afterwards, and the scores are exactly the same — the reader sees no difference. This matters most on an iPhone, where QuickCheck runs on your computer and the phone is the camera.",
-    "Installing over an open QuickCheck no longer ends in a puzzling \"Access is denied\". Setup now says to close QuickCheck, where to look for it, and that your classes, tests and scores are safe whatever you choose — and if the program could not be replaced, it tells you so instead of saying it finished."
+    "Long matching sheets have room between every answer row. QuickCheck recognizes the older crowded printouts and asks for a fresh sheet. Work already answered on an older matching sheet can be scored manually."
   ],
   "packages": {
     "pro": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.19.0/QuickCheckPro-2.19.0-portable.zip",
-      "sha256": "8ad5d9ae7e52ac0789250751c1849cdd61cb00f466c498490780958da61dbb03",
-      "signature": "OUpC3pt8arweerJPR5QQF7xz7WJ3awrT08G4cSQSvvCyb8kEWd5kY3mrX3kS9RQYl0G7MRkIuZzjgASz6QI/DA==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.0/QuickCheckPro-2.20.0-portable.zip",
+      "sha256": "dd0142a55ec7a321b82cb070aa8dcc8c197ea43ed2ae5e7810cb42b98b266461",
+      "signature": "0qiigcNC2fpUIyRNCGZyNURcLk3/bK/VG3hL96zOkYpYqL64Zm8a8aeONP4rpNkbQyZYZPyQH7UZjJuz5R4sBQ==",
       "exe": "QuickCheckPro.exe",
-      "size": 95627678
+      "size": 95676808
     },
     "basic": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.19.0/QuickCheckPro-2.19.0-portable.zip",
-      "sha256": "8ad5d9ae7e52ac0789250751c1849cdd61cb00f466c498490780958da61dbb03",
-      "signature": "vmjnQgrNsmFA3sRqyVW1MXvxTHgfpOCehSoQ0p8nBnRIBX7Fp9veDaESVMiszIQ28ddxRQ4GSF223Jja14BpBg==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.0/QuickCheckPro-2.20.0-portable.zip",
+      "sha256": "dd0142a55ec7a321b82cb070aa8dcc8c197ea43ed2ae5e7810cb42b98b266461",
+      "signature": "EHSXI9SCL0QhEJF50zeUvowG1C9nnjh+ocEsV6CXC7UjfGGrsqaN1iBVZYFb0KptS9iripWYSv9OgXVZbb97CA==",
       "exe": "QuickCheckPro.exe",
-      "size": 95627678
+      "size": 95676808
     }
   }
 }

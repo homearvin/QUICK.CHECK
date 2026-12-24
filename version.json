@@ -1,8 +1,11 @@
 {
-  "latest": "2.20.0",
+  "latest": "2.20.1",
   "released": "2026-12-24",
   "download_url": "https://homearvin.github.io/QUICK.CHECK/#buy",
   "changes": [
+    "When a score in your Excel class record is different from the checked paper, you can now press Keep mine. Your score stays, the notice goes away, and your Excel file is not changed. The results still show both scores. If you check that paper again, QuickCheck asks again.",
+    "If you type over a checked score on the class page, QuickCheck takes that as your decision and no longer asks about it.",
+    "A saved paper now tells you correctly that saving it again does not replace the score in your own Excel record. QuickCheck asks you which score to keep.",
     "New on the laptop: use your own class record. In Classes, press Choose my Excel file and pick the DepEd record you already use. Scores from checked papers go straight into that file, where you keep it, and its formulas and design stay as they are.",
     "Open in Excel opens that same file, with the scores in it. If it is open in Excel while you check papers, QuickCheck keeps the scores and adds them after you close it.",
     "You can still type scores yourself, in Excel or on the class page. If a paper has a different score from the one in your record, QuickCheck keeps yours and asks you.",
@@ -11,25 +14,22 @@
     "DepEd's new 2026-2027 three-term class records now work fully: Written Works 1 to 5, Performance Tasks 1 to 3, and the summative tests and term exam, for Science, Math, English, Filipino, AP, EPP-TLE, MAPEH and GMRC / Values Education. Before, most of these files showed no Performance Tasks, and GMRC was missing two groups. Tests you already linked keep their columns.",
     "Back up now makes a small file — a few MB instead of up to 1 GB — with your classes, names, scores, answer keys and Excel class records. The photos of checked papers are left out; every paper still opens, drawn from the answers QuickCheck read. Need the photos too? Use Back up with photos, just under the button.",
     "Restore takes big backups as well, up to 4 GB, so a backup made with photos on another phone restores instead of saying the upload is too large. If the phone runs out of space while restoring, QuickCheck says so plainly.",
-    "Moving to a new phone or laptop is easier. Restore takes a backup from any QuickCheck — free or activated, older or newer — even if the file was unzipped and zipped again, or renamed when it was sent through Messenger or Drive.",
-    "Restoring never changes whether this copy is activated, and it keeps this device's own choices, such as its camera and where its class records are saved.",
-    "On the phone, the Restore button now shows your files only, without the camera, and says plainly what to pick if the wrong file was chosen. New backups are named QuickCheck-backup.",
-    "Long matching sheets have room between every answer row. QuickCheck recognizes the older crowded printouts and asks for a fresh sheet. Work already answered on an older matching sheet can be scored manually."
+    "Moving to a new phone or laptop is easier. Restore takes a backup from any QuickCheck — free or activated, older or newer — even if the file was unzipped and zipped again, or renamed when it was sent through Messenger or Drive."
   ],
   "packages": {
     "pro": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.0/QuickCheckPro-2.20.0-portable.zip",
-      "sha256": "dd0142a55ec7a321b82cb070aa8dcc8c197ea43ed2ae5e7810cb42b98b266461",
-      "signature": "0qiigcNC2fpUIyRNCGZyNURcLk3/bK/VG3hL96zOkYpYqL64Zm8a8aeONP4rpNkbQyZYZPyQH7UZjJuz5R4sBQ==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.1/QuickCheckPro-2.20.1-portable.zip",
+      "sha256": "b7d22a1cfbc56703197e26c3729260a0629b81eecd9822bf79ba1676d7409d67",
+      "signature": "rbg1nczMW/jMfdhxa03Vo3Y3ABseoyY4aP9BXu7WN/O4L9o1ayc3RCwMDqCNubFRttB44y7sovigIvWomaO0Bg==",
       "exe": "QuickCheckPro.exe",
-      "size": 95676808
+      "size": 95680051
     },
     "basic": {
-      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.0/QuickCheckPro-2.20.0-portable.zip",
-      "sha256": "dd0142a55ec7a321b82cb070aa8dcc8c197ea43ed2ae5e7810cb42b98b266461",
-      "signature": "EHSXI9SCL0QhEJF50zeUvowG1C9nnjh+ocEsV6CXC7UjfGGrsqaN1iBVZYFb0KptS9iripWYSv9OgXVZbb97CA==",
+      "url": "https://github.com/homearvin/QUICK.CHECK/releases/download/v2.20.1/QuickCheckPro-2.20.1-portable.zip",
+      "sha256": "b7d22a1cfbc56703197e26c3729260a0629b81eecd9822bf79ba1676d7409d67",
+      "signature": "TNQWyLYESyUVZsikdij4sYiTToX5FWKhNPcnGRA9TArL0jb0DviTyfjT20eG441BAVeRG3mq7djBggwiWFXxBQ==",
       "exe": "QuickCheckPro.exe",
-      "size": 95676808
+      "size": 95680051
     }
   }
 }
